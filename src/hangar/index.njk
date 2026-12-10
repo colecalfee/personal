@@ -1,0 +1,116 @@
+---
+permalink: /hangar/
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Hangar · {{ site.name }}</title>
+<meta name="description" content="The Hangar: a section perspective you can step into. {{ site.name }}.">
+{# Under review on its own route: kept out of search and out of the sitemap until it is approved. #}
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ site.url }}/hangar/">
+<meta name="theme-color" content="#f8f8f6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="The Hangar · {{ site.name }}">
+<meta property="og:description" content="The Hangar: a section perspective you can step into.">
+<meta property="og:url" content="{{ site.url }}/hangar/">
+<meta property="og:image" content="{{ site.url }}/share.jpg">
+<meta property="og:image:alt" content="{{ site.name }}">
+<link rel="preload" href="/fonts/geist-mono-v6.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.svg?v=9" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:GeistMono;src:url('/fonts/geist-mono-v6.woff2') format('woff2');font-display:swap}
+@font-face{font-family:GeistMonoFallback;src:local("Menlo Regular"),local("Menlo-Regular"),local("Menlo");size-adjust:99.66%}
+@font-face{font-family:GeistMonoFallbackWin;src:local("Consolas");size-adjust:109.13%}
+@font-face{font-family:GeistMonoFallbackLinux;src:local("DejaVu Sans Mono"),local("DejaVuSansMono");size-adjust:99.66%}
+/* The Hangar is one drawing on one sheet: the site's paper and type, and one ink.
+   --red is the site's own accent red (src/assets/site.css, 23 to 25 November 2026:
+   "the only accent"), not a new colour. Both are read by /js/hangar.js. */
+:root{--paper:#f8f8f6;--red:#c4161c}
+*{box-sizing:border-box}
+html{height:100%;overscroll-behavior:none}
+html,body{margin:0;background:var(--paper);color:var(--red)}
+body{min-height:100%;min-height:100svh;overscroll-behavior:none;overflow:hidden;font:12px/1.4 GeistMono,GeistMonoFallback,GeistMonoFallbackWin,GeistMonoFallbackLinux,Menlo,Consolas,monospace;-webkit-font-smoothing:antialiased;text-transform:uppercase;-webkit-text-size-adjust:100%}
+a,button{color:inherit;font:inherit;text-transform:inherit;letter-spacing:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{background:none;border:0;padding:0;margin:0;cursor:pointer;border-radius:0}
+h1,h2,p{font:inherit;margin:0;font-weight:400}
+/* The sheet fills the small viewport and never scrolls (as on the home page: svh, not dvh). */
+main{position:fixed;inset:0;height:100%;height:100svh;overflow:hidden}
+#drawing{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.sheet{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 6px) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));pointer-events:none}
+.sheet > *{pointer-events:auto}
+.sheet a{display:flex;align-items:center;min-height:44px}
+.sheet a:hover span{text-decoration:underline;text-underline-offset:4px}
+/* Keynotes. Each is a real button; the drawing moves them. */
+#tags{position:absolute;inset:0;z-index:2;pointer-events:none}
+.tag{position:absolute;left:0;top:0;width:64px;height:58px;margin:-22px 0 0 -32px;display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:auto;will-change:transform}
+.tag .n{width:30px;height:30px;margin-top:7px;border:1px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--paper);font-size:11px;flex:none}
+.tag .t{white-space:nowrap;background:var(--paper);padding:0 3px;line-height:14px}
+.tag[aria-current="true"] .n{background:var(--red);color:var(--paper)}
+.tag.edge .t{display:none}
+.tag:hover .t{text-decoration:underline;text-underline-offset:3px}
+/* The note for where you stand: the one piece of text on the sheet. */
+#note{position:absolute;z-index:3;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);width:min(calc(100% - 32px),440px);display:grid;gap:6px;justify-items:center;text-align:center;pointer-events:none}
+#note > *{pointer-events:auto}
+#note h2,#note p{background:var(--paper);padding:0 6px}
+#note p:empty{display:none}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.acts a,.acts button{min-height:44px;min-width:44px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;border:1px solid currentColor;background:var(--paper)}
+.acts .primary{background:var(--red);color:var(--paper);border-color:var(--red)}
+.acts [hidden]{display:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.tag:focus-visible{outline:none}
+.tag:focus-visible .n{outline:2px solid var(--red);outline-offset:3px}
+.plain{position:absolute;z-index:4;inset:0;display:grid;place-content:center;gap:14px;padding:24px;background:var(--paper);text-align:center}
+.plain ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.plain a{display:inline-flex;min-height:44px;align-items:center;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){.acts a,.acts button{padding:0 12px}}
+</style>
+</head>
+<body>
+<main>
+<header class="sheet">
+<a href="/"><span>{{ site.name }}</span></a>
+<h1>The Hangar</h1>
+</header>
+<canvas id="drawing" aria-hidden="true"></canvas>
+<nav id="tags" aria-label="In the hangar">
+<button type="button" class="tag" data-id="bench" aria-label="01, Workbench: Freeman"><span class="n" aria-hidden="true">01</span><span class="t" aria-hidden="true">Bench</span></button>
+<button type="button" class="tag" data-id="scout" aria-label="02, Covered vehicle: Scout"><span class="n" aria-hidden="true">02</span><span class="t" aria-hidden="true">Scout</span></button>
+<button type="button" class="tag" data-id="nine" aria-label="03, Covered 911"><span class="n" aria-hidden="true">03</span><span class="t" aria-hidden="true">911</span></button>
+<button type="button" class="tag" data-id="doors" aria-label="04, Hangar doors: Emberwing"><span class="n" aria-hidden="true">04</span><span class="t" aria-hidden="true">Doors</span></button>
+<button type="button" class="tag" data-id="sound" aria-label="05, Sound system"><span class="n" aria-hidden="true">05</span><span class="t" aria-hidden="true">Sound</span></button>
+<button type="button" class="tag" data-id="computer" aria-label="06, Computer: Tangerine"><span class="n" aria-hidden="true">06</span><span class="t" aria-hidden="true">Computer</span></button>
+</nav>
+<section id="note" aria-label="Where you are standing">
+<h2 id="note-h" aria-live="polite">Section A-A</h2>
+<p id="note-p" aria-live="polite"></p>
+<div class="acts">
+<a id="act-link" class="primary" href="/" hidden></a>
+<button type="button" id="act-btn" class="primary" hidden></button>
+<button type="button" id="way">Step inside</button>
+</div>
+</section>
+<noscript>
+<div class="plain">
+<p>The Hangar is a drawing you move through, and it needs JavaScript. What is in it:</p>
+<ul>
+<li><a href="https://www.freemangc.com/" rel="noopener">Workbench: Freeman General Contracting</a></li>
+<li>Covered vehicle: Scout</li>
+<li>Covered 911</li>
+<li><a href="https://colemanvii.github.io/emberwing/" rel="noopener">Hangar doors: Emberwing</a></li>
+<li>Sound system</li>
+<li><a href="https://ex-tangerina.com/" rel="noopener">Computer: Tangerine</a></li>
+<li><a href="/">{{ site.name }}</a></li>
+</ul>
+</div>
+</noscript>
+</main>
+<script src="/js/hangar.js" defer></script>
+</body>
+</html>
