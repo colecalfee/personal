@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>About — Cole Calfee</title>
-<meta name="description" content="Cole Calfee makes drawings, paintings and prints, leads brand and marketing at Freeman General Contracting, and runs Tangerine, a small brand studio.">
+<meta name="description" content="Cole Calfee leads brand, marketing and business development at Freeman General Contracting outside Atlanta and runs Tangerine, an independent creative studio.">
 <link rel="canonical" href="https://colecalfee.com/info/">
 <meta name="theme-color" content="#f8f8f6">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cole Calfee">
 <meta property="og:title" content="About — Cole Calfee">
-<meta property="og:description" content="Cole Calfee makes drawings, paintings and prints, leads brand and marketing at Freeman General Contracting, and runs Tangerine, a small brand studio.">
+<meta property="og:description" content="Cole Calfee leads brand, marketing and business development at Freeman General Contracting outside Atlanta and runs Tangerine, an independent creative studio.">
 <meta property="og:url" content="https://colecalfee.com/info/">
 <meta property="og:image" content="https://colecalfee.com/og/info-d5d634beac.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Cole Calfee">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="About — Cole Calfee">
-<meta name="twitter:description" content="Cole Calfee makes drawings, paintings and prints, leads brand and marketing at Freeman General Contracting, and runs Tangerine, a small brand studio.">
+<meta name="twitter:description" content="Cole Calfee leads brand, marketing and business development at Freeman General Contracting outside Atlanta and runs Tangerine, an independent creative studio.">
 <meta name="twitter:image" content="https://colecalfee.com/og/info-d5d634beac.jpg">
 <link rel="preload" href="/fonts/geist-mono-v6.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -61,17 +61,15 @@ a:focus-visible{outline:1px solid currentColor;outline-offset:4px}
 /* Colourways. The default is set here; the other applies when the visitor chooses it. */
 :root{--paper:#f8f8f6;--ink:#171717}
 :root[data-colorway="earth"]{--paper:#473930;--ink:#e9e1d6;color-scheme:dark}
-/* The switch is one more word in each page's row of links: DARK, or LIGHT when brown.
-   It always takes five letters of room, so switching never moves the other links, and
-   like the links on / it is a 44px target without taking 44px of the layout. */
-.cwt{display:none;margin:-14px 0;padding:14px 0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:uppercase;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* The same sun/moon toggle occupies the same corner across the whole site. */
+.cwt{display:none;position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:3;margin:0;padding:14px;border:0;background:var(--paper);color:inherit;font:inherit;cursor:inherit;-webkit-tap-highlight-color:transparent}
 .cw-on .cwt{display:inline-block}
-.cwt span{display:block;width:5ch}
+.cwt span{display:block;width:16px;height:16px}
+.cwt svg{display:block}
 .cwt .l,[data-colorway="earth"] .cwt .d{display:none}
 [data-colorway="earth"] .cwt .l{display:block}
-.cwt:hover span{text-decoration:underline;text-underline-offset:4px}
-.cwt:focus-visible{outline:none}
-.cwt:focus-visible span{outline:1px solid currentColor;outline-offset:5px}
+.cwt:hover{color:#E94D01}
+.cwt:focus-visible{outline:1px solid currentColor;outline-offset:-6px}
 </style>
 <script>(function(r){r.classList.add("cw-on");try{if(localStorage.getItem("colorway")==="earth")r.dataset.colorway="earth"}catch(e){}})(document.documentElement)</script>
 
@@ -82,13 +80,15 @@ a:focus-visible{outline:1px solid currentColor;outline-offset:4px}
 <main id="main">
 <h1>Cole Calfee <span class="birth-year">(b. 1994)</span></h1>
 <div class="bio">
-<p>I lead brand, marketing and business development at <a class="freeman-link" href="https://www.freemangc.com/" rel="noopener">Freeman General Contracting</a>, a hospitality builder in Atlanta. I also run <a class="tangerine-link" href="https://ex-tangerina.com/" rel="noopener">Tangerine</a>, a small studio that builds brands for artists and businesses.</p>
-<p>I started my first online business in 2011. My first job was on Burt Reynolds’ last film, and I’ve worked as a creative director in Nashville’s music industry for years.</p>
-<p>Client work goes through Tangerine. The drawings, paintings and prints are my own; I make them because I like making them.</p>
+<p>I lead brand, marketing and business development at <a class="freeman-link" href="https://www.freemangc.com/" rel="noopener">Freeman General Contracting</a>, a hospitality builder outside Atlanta.</p>
+<p>I also run <a class="tangerine-link" href="https://ex-tangerina.com/" rel="noopener">Tangerine</a>, an independent creative studio.</p>
+<p>I started my first online business in 2011 and spent several years working in the music industry in Nashville.</p>
 <p>I like art, good design and good places.</p>
 </div>
-<nav aria-label="Contact and navigation"><a href="https://colecalfee.substack.com/" rel="noopener">SUBSTACK</a><a href="https://www.instagram.com/colecalfee/" rel="noopener">INSTAGRAM</a><!--email_off--><a href="mailto:colecalfee@gmail.com">EMAIL</a><!--/email_off--><a href="/">HOME</a><button type="button" class="cwt"><span class="d">Dark</span><span class="l">Light</span></button></nav>
+<nav aria-label="Contact and navigation"><a href="https://colecalfee.substack.com/" rel="noopener">SUBSTACK</a><a href="https://www.instagram.com/colecalfee/" rel="noopener">INSTAGRAM</a><!--email_off--><a href="mailto:colecalfee@gmail.com">EMAIL</a><!--/email_off--><a href="/">HOME</a></nav>
 </main>
+<button type="button" class="cwt pixel-theme" aria-label="Toggle colorway"><span class="d"><svg viewBox="0 0 15 15" width="16" height="16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 0h1v1h-1zM7 1h1v1h-1zM2 2h1v1h-1zM12 2h1v1h-1zM3 3h1v1h-1zM11 3h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM3 11h1v1h-1zM11 11h1v1h-1zM2 12h1v1h-1zM12 12h1v1h-1zM7 13h1v1h-1zM7 14h1v1h-1z"/></svg></span><span class="l"><svg viewBox="0 0 15 15" width="16" height="16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 1h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1z"/></svg></span></button>
+
 <script>
 (function(){
   var r=document.documentElement,m=document.querySelector('meta[name="theme-color"]'),bg={paper:"#f8f8f6",earth:"#473930"};

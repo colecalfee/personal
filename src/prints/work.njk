@@ -34,7 +34,7 @@ eleventyComputed:
 <div class="plate" data-kind="{{ w.kind }}" data-status="{{ w.status }}"{% if w.shop and w.shop.handle %} data-handle="{{ w.shop.handle }}"{% endif %}{% if w.shop and w.shop.variant %} data-variant="{{ w.shop.variant }}"{% endif %}{% if w.shop and w.shop.price %} data-price="{{ w.shop.price }}"{% endif %} data-title="{{ w.title }}">
 <p class="sale">{% if w.status == "available" or w.status == "inquire" %}{% include "prints-sale.njk" %}{% endif %}{% if w.status == "available" %}<button type="button" class="act add" hidden>Add to bag</button>{% endif %}{% if w.status != "inquire" %}{%- set subject = ("Prints — " + w.title + " (" + w.no + ")") | urlencode -%}<!--email_off--><a class="act ask" href="mailto:{{ site.email }}?subject={{ subject }}">Inquire</a><!--/email_off-->{% endif %}</p>
 </div>
-<nav class="go" aria-label="More prints">{{ go | safe }}{% include "prints-bag-button.njk" %}{% include "colorway-button.njk" %}</nav>
+<nav class="go" aria-label="More prints">{{ go | safe }}{% include "prints-bag-button.njk" %}</nav>
 </div>
 </header>
 <div class="media">

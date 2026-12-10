@@ -3,9 +3,7 @@
 //   BASE_URL=http://127.0.0.1:4173 node tests/colorway.e2e.cjs
 //
 // On every page, at desktop and phone sizes:
-//   - the default colourway is unchanged, and the switch is one word in the page's row of
-//     links: DARK, or LIGHT once the page is brown; on the home page it is instead a bitmap
-//     sun (moon once brown) fixed in the bottom-right corner (.pixel-theme);
+//   - every page uses exactly one sun/moon toggle in the bottom-right corner;
 //   - choosing the other colourway recolours the page and changes nothing else: every
 //     element keeps its exact position and size, and the page its exact scroll size;
 //   - the choice is remembered (localStorage) on the next page and after a reload,
@@ -86,10 +84,10 @@ const layout = () => ({
       if (s.text && !/^DARK(,DARK)*$/.test(s.text)) fail(where, `the switch reads "${s.text}", not DARK`);
       const sw = await page.locator(".cwt").evaluateAll(bs => bs.filter(b => b.getClientRects().length).map(b => {
         const r = b.getBoundingClientRect(), row = b.parentElement;
-        const corner = b.classList.contains("pixel-theme") && getComputedStyle(b).position === "fixed" && innerWidth - r.right < 48 && innerHeight - r.bottom < 48 && !!b.getAttribute("aria-label");
+        const corner = b.classList.contains("pixel-theme") && getComputedStyle(b).position === "fixed" && innerWidth - r.right >= 0 && innerWidth - r.right <= 20 && innerHeight - r.bottom >= 0 && innerHeight - r.bottom <= 20 && !!b.getAttribute("aria-label");
         return { h: r.height, corner, inRow: row.tagName === "NAV" && row === b.closest("nav"), last: row.lastElementChild === b };
       }));
-      if (!sw.length || !sw.every(b => b.corner || (b.inRow && b.last))) fail(where, "the switch should be the last word of the page's link row, or the labelled icon in the bottom-right corner");
+      if (sw.length !== 1 || !sw[0].corner || sw[0].inRow) fail(where, "expected exactly one labeled toggle fixed in the bottom-right corner");
       if (opts.isMobile && sw.some(b => b.h < 44)) fail(where, "switch tap target under 44px");
       const before = await page.evaluate(layout);
       // switch
@@ -122,10 +120,10 @@ const layout = () => ({
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
   await page.locator(".cwt").first().click();
   await page.route("**/fonts/**", r => setTimeout(() => r.continue(), 1500));
-  await page.goto(BASE + "/index/", { waitUntil: "commit" });
+  await page.getByRole("link", {name:"About", exact:true}).click();
   await page.waitForSelector("body");
   const first = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  if (first !== rgb(cw.earth.bg)) fail("/ → /index/", `first paint is ${first}, not the chosen colourway`);
+  if (first !== rgb(cw.earth.bg)) fail("/ → /info/", `first paint is ${first}, not the chosen colourway`);
   await ctx.close();
   await browser.close();
   if (failures.length) {
