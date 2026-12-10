@@ -1,0 +1,70 @@
+---
+permalink: /hangar/arrival/
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Hangar · {{ site.name }}</title>
+<meta name="description" content="The Hangar. {{ site.name }}.">
+{# Revision 002, a private preview: kept out of search and out of the sitemap, and linked from nowhere. #}
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f8f8f6">
+<link rel="preload" href="/fonts/geist-mono-v6.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.svg?v=9" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:GeistMono;src:url('/fonts/geist-mono-v6.woff2') format('woff2');font-display:swap}
+@font-face{font-family:GeistMonoFallback;src:local("Menlo Regular"),local("Menlo-Regular"),local("Menlo");size-adjust:99.66%}
+@font-face{font-family:GeistMonoFallbackWin;src:local("Consolas");size-adjust:109.13%}
+@font-face{font-family:GeistMonoFallbackLinux;src:local("DejaVu Sans Mono"),local("DejaVuSansMono");size-adjust:99.66%}
+/* One ink on the site's paper: --red is the site's own accent (as in Revision 001, /hangar/). Read by /js/hangar-arrival.js. */
+:root{--paper:#f8f8f6;--red:#c4161c}
+*{box-sizing:border-box}
+html{height:100%;overscroll-behavior:none;background:var(--paper)}
+html,body{margin:0;color:var(--red)}
+body{min-height:100%;min-height:100svh;overscroll-behavior:none;overflow:hidden;font:12px/1.4 GeistMono,GeistMonoFallback,GeistMonoFallbackWin,GeistMonoFallbackLinux,Menlo,Consolas,monospace;-webkit-font-smoothing:antialiased;text-transform:uppercase;-webkit-text-size-adjust:100%}
+button,a{color:inherit;font:inherit;text-transform:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{background:none;border:0;padding:0;margin:0;cursor:pointer;border-radius:0}
+main{position:fixed;inset:0;height:100%;height:100svh;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+/* The threshold: one control, nothing else. */
+#threshold{position:absolute;inset:0;z-index:2;pointer-events:none}
+#enter{position:absolute;left:0;top:0;transform:translate(-50%,-50%) translate(50vw,58vh);pointer-events:auto;min-width:112px;min-height:44px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--paper);border:1px solid var(--red);letter-spacing:.14em;opacity:0;transition:opacity .9s ease .25s,background-color .15s,color .15s}
+.ready #enter{opacity:1}
+#enter:hover,#enter:active{background:var(--red);color:var(--paper)}
+#threshold.gone #enter{opacity:0;transition:opacity .28s ease;pointer-events:none}
+/* Inside: the one thing to find. It is drawn, not labelled: this outline appears only for the keyboard. */
+#spot{position:absolute;left:0;top:0;z-index:2;width:44px;height:44px;pointer-events:none;color:transparent;overflow:hidden;font-size:1px;outline:none}
+#spot:focus-visible{outline:1px dashed var(--red);outline-offset:4px}
+#spot.off{left:50%;top:auto;bottom:16px;transform:translateX(-50%)!important;width:44px!important;height:44px!important}
+#enter:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){ #enter,.ready #enter,#threshold.gone #enter{transition:none}}
+.plain{position:absolute;z-index:4;inset:0;display:grid;place-content:center;gap:14px;padding:24px;background:var(--paper);text-align:center}
+.plain a{display:inline-flex;min-height:44px;align-items:center;text-decoration:underline;text-underline-offset:4px}
+</style>
+</head>
+<body>
+<main>
+<h1 class="vh">The Hangar</h1>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="threshold">
+<p class="vh">Outside a hangar, on the apron in front of its doors. The doors are closed but for a gap at the middle.</p>
+<button type="button" id="enter">Enter</button>
+</div>
+<p id="room" class="vh" aria-live="polite"></p>
+<button type="button" id="spot" hidden>Walk to the workbench</button>
+<noscript>
+<div class="plain">
+<p>The Hangar is a drawing you walk into, and it needs JavaScript.</p>
+<p><a href="https://www.freemangc.com/" rel="noopener">Freeman General Contracting</a></p>
+<p><a href="/">{{ site.name }}</a></p>
+</div>
+</noscript>
+</main>
+<script src="/js/hangar-arrival.js" defer></script>
+</body>
+</html>
