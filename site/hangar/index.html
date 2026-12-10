@@ -34,10 +34,11 @@ html,body{margin:0;background:var(--paper);color:var(--red)}
 body{min-height:100%;min-height:100svh;overscroll-behavior:none;overflow:hidden;font:12px/1.4 GeistMono,GeistMonoFallback,GeistMonoFallbackWin,GeistMonoFallbackLinux,Menlo,Consolas,monospace;-webkit-font-smoothing:antialiased;text-transform:uppercase;-webkit-text-size-adjust:100%}
 a,button{color:inherit;font:inherit;text-transform:inherit;letter-spacing:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 button{background:none;border:0;padding:0;margin:0;cursor:pointer;border-radius:0}
+a,button{touch-action:manipulation}
 h1,h2,p{font:inherit;margin:0;font-weight:400}
 /* The sheet fills the small viewport and never scrolls (as on the home page: svh, not dvh). */
 main{position:fixed;inset:0;height:100%;height:100svh;overflow:hidden}
-#drawing{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none}
+#drawing{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .sheet{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 6px) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));pointer-events:none}
 .sheet > *{pointer-events:auto}
 .sheet a{display:flex;align-items:center;min-height:44px}

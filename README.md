@@ -20,6 +20,7 @@ to `site/`, which is what Cloudflare Pages publishes.
 | `/prints/<name>/` | `src/prints/work.njk`: one work in the catalogue, with Buy, Add to bag or Inquire |
 | `/info/` | `src/info/index.njk`: About: short biography, Substack, Instagram and email link, styled inline like `/` |
 | `/404.html`, `/sitemap.xml`, `/robots.txt` | `src/` |
+| `/hangar/` | `src/hangar/index.njk` and `src/assets/js/hangar.js`: The Hangar, under review (see The Hangar) |
 
 Site-wide settings (email, Instagram, location, the discipline list,
 analytics) are in `src/_data/site.js`. `/` and `/info/` carry their own CSS inline;
@@ -71,6 +72,57 @@ scrolling portfolio.
   a phone, a work with many images) or text is zoomed, the page scrolls.
 
 `tests/screens.e2e.cjs` enforces this at 11 desktop, tablet, phone and zoomed sizes.
+
+## The Hangar
+
+`/hangar/` is one room, drawn as a section perspective that the visitor steps into. It is
+on its own route and under review: nothing links to it, it is not in the sitemap and it
+answers `noindex`. The home page and every other route are unchanged; whether the Hangar
+becomes the home page is decided after review.
+
+- **The drawing.** `src/assets/js/hangar.js` holds a small model of the room in metres and
+  projects it to a 2D canvas every frame as an ink drawing: faces are painted far to near in
+  the paper colour and only outlines, creases and notes are inked. There is no library and
+  no image; everything on the sheet is drawn. Seen from outside the cut it is a section,
+  with poché, ground line, grid bubbles and levels; step through the cut and it is a room.
+- **Colour and type.** The site's paper (`#f8f8f6`), Geist Mono at 12px, and one ink,
+  `#c4161c`: the accent red of the site's own design system as published 23 to 25 November
+  2026 (`--red`, "the only accent", in `src/assets/site.css` on branch `v2`). It is set once,
+  as `--red` in `src/hangar/index.njk`.
+- **The room.** Its proportions and details (30 m × 20 m, eave 6.6 m, ridge 9.2 m, a
+  20 m × 6 m door, portal frames, taxi line, slab joints, workbench, drums, shelving) are the
+  hangar of The Drive In (`colecalfee/emberwing`, branch
+  `claude/tangerine-drive-in-prototype-r9lcyp`, `tangerine/src/world.js` and `hangar.js`),
+  redrawn as line work. No earlier Hangar for this site existed in any repository.
+- **Six things**, keyed 01 to 06 from left to right across the section:
+
+  | | Thing | What it does |
+  | --- | --- | --- |
+  | 01 | Workbench | Pick up the hammer: it lifts, then leads to Freeman General Contracting (`https://www.freemangc.com/`, as on `/info/`) |
+  | 02 | Scout | Stays under its cover. Touch the cover and the cloth ripples. It leads nowhere and is not explained |
+  | 03 | 911 | Stays under its cover: "An unrealized ambition." Touch the cover and the cloth ripples. No badge, no link |
+  | 04 | Hangar doors | Open the doors: they slide open, then lead to Emberwing (the address in the emberwing README) |
+  | 05 | Sound system | Turns the sound on and off. Off until the visitor turns it on |
+  | 06 | Computer | Wake the computer: the screen lights, then leads to Tangerine (`https://ex-tangerina.com/`, as on `/info/`) |
+
+  The three outside addresses are in one place, `LINKS` at the top of `hangar.js`.
+- **Moving.** Drag to look, tap or click the floor to walk there, tap a thing (or its
+  keynote) to go to it and tap it again to use it; two fingers or the wheel move in and out;
+  arrow keys or WASD turn and walk; Escape steps back out. The six keynotes are real buttons
+  in reading order, so the room is fully usable by keyboard and screen reader. Nothing
+  depends on hover.
+- **Reduced motion.** With `prefers-reduced-motion: reduce` the sheet is still: it is redrawn
+  only when something changes, moves are instant, and everything still works.
+- **Sound.** No audio exists until the visitor turns it on at the sound system. What plays
+  is room tone made in the browser from filtered noise (air in a large steel room, wind at
+  the open doors): no notes, no interface sounds, no music, no audio files. The music is
+  Cole's to choose; when it is chosen it replaces or joins the room tone in `setSound`.
+- **Performance.** The budget and the measurements are in `docs/hangar-performance.md`;
+  `node tests/hangar.perf.cjs` measures them again and fails if a budget is missed.
+- **Tests.** `node tests/hangar.e2e.cjs` (also part of `npm test` and of Site QA): loads at
+  seven desktop, tablet and iPhone sizes; each of the six things by mouse, touch and keyboard;
+  the drawing itself by mouse and fingers; reduced motion; sound off by default; no console
+  errors, no scrolling; the three outside addresses; and that the rest of the site is untouched.
 
 ## Prints
 

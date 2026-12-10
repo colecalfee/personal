@@ -89,6 +89,41 @@ jobs:
           path: release-screenshots/
           if-no-files-found: ignore
 
+  hangar:
+    name: The Hangar (/hangar/)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-save --no-package-lock "$PLAYWRIGHT"
+      - run: npx playwright install --with-deps chromium
+      - name: Serve site/ as committed
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory site > /tmp/server.log 2>&1 &
+          sleep 2
+      - name: Six things by mouse, touch and keyboard; reduced motion; destinations; nothing else changed
+        env:
+          BASE_URL: http://127.0.0.1:4173
+          SCREENSHOTS: release-screenshots
+        run: node tests/hangar.e2e.cjs
+      - name: Performance budget
+        env:
+          BASE_URL: http://127.0.0.1:4173
+        run: node tests/hangar.perf.cjs
+      - name: Save screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hangar-screenshots
+          path: release-screenshots/
+          if-no-files-found: ignore
+
   routing:
     name: Routing under Cloudflare's Pages server
     runs-on: ubuntu-24.04

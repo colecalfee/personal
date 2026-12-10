@@ -646,6 +646,7 @@
     if (clipped) ctx.restore();
     layoutTags();
     ctx.globalAlpha = 1;
+    if (!frames && performance.mark) performance.mark("hangar-drawn");
     frames++;
     stats.push(performance.now() - t0); if (stats.length > 600) stats.shift();
   }
@@ -673,9 +674,11 @@
 
   function fInside() { return Math.max(W / 2 / Math.tan(38 * RAD), H / 2 / Math.tan(41 * RAD)); }
   function sectionPose() {
-    var D = 34, top = 132, bot = 128, avail = Math.max(140, H - top - bot);
-    var f = Math.min(W * 0.95 / ((W < 600 ? 33 : 38) / D), avail / (14.6 / D));
-    return { x: 0, y: 2.9, z: DEP + D, yaw: 0, pitch: 0, f: f, cy: (top + avail / 2) / H };
+    // the whole building on the sheet, with room for the keynotes above and the note below;
+    // a short screen (a phone on its side) gives up the grid bubbles under the ground line
+    var D = 34, short = H < 520, top = short ? 104 : 132, bot = short ? 92 : 128, avail = Math.max(140, H - top - bot);
+    var f = Math.min(W * 0.95 / ((W < 600 ? 33 : 38) / D), avail / ((short ? 11.6 : 14.6) / D));
+    return { x: 0, y: short ? 4.3 : 2.9, z: DEP + D, yaw: 0, pitch: 0, f: f, cy: (top + avail / 2) / H };
   }
   function insidePose() { return { x: 0, y: 1.6, z: 18.7, yaw: 0, pitch: -0.02, f: fInside(), cy: H > W ? 0.56 : 0.5 }; }
   function inRoom(p) {
@@ -756,7 +759,11 @@
     if (still) { S[key] = to; dirty = true; kick(); if (done) done(); return; }
     busy = { key: key, from: S[key], to: to, t: 0, d: seconds, done: done }; kick();
   }
-  function leave(href) { window.location.assign(href); }
+  function leave(href) {
+    window.location.assign(href);
+    // if the visitor is still here in a few seconds (offline, or they stopped it), put things back
+    setTimeout(function () { if (!document.hidden) { resetLife(); setNote(); kick(); } }, 5000);
+  }
   function act() {
     var s = THINGS[view]; if (!s || busy) return;
     if (view === "bench") run("hammer", 1, 0.9, function () { leave(s.href); });
@@ -800,35 +807,42 @@
 
   // -- pointer: drag to look, tap a thing to go to it, tap the floor to walk there
   var pointers = {}, pinch = 0, down = null;
+  function ray(sx, sy) { // the line of sight through a point on the sheet
+    var a = (sx - cx0) / cam.f, b = -(sy - cy0) / cam.f;
+    return [Rx * a + Ux * b + Fx, Uy * b + Fy, Rz * a + Uz * b + Fz];
+  }
+  // Which thing, if any, the line of sight meets first: [id, distance along the ray].
   function hit(sx, sy) {
-    var best = null, bd = 1e9;
+    var d = ray(sx, sy), o = [cam.x, cam.y, cam.z], best = null, bt = 1e9;
     ORDER.forEach(function (id) {
-      var b = THINGS[id].box, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, zmin = 1e9, k;
-      for (k = 0; k < 8; k++) {
-        var p = toScreen(b[k & 1 ? 3 : 0], b[k & 2 ? 4 : 1], b[k & 4 ? 5 : 2]);
-        if (p[2] < 0.3) return;
-        x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); zmin = Math.min(zmin, p[2]);
+      var b = THINGS[id].box, c = THINGS[id].at, far = Math.sqrt(Math.pow(c[0] - o[0], 2) + Math.pow(c[2] - o[2], 2));
+      var pad = Math.max(0.08, far * 12 / cam.f), t0 = 0, t1 = 1e9, k; // about 12px of forgiveness at any distance
+      for (k = 0; k < 3; k++) {
+        var lo = b[k] - pad, hi = b[k + 3] + pad;
+        if (Math.abs(d[k]) < 1e-9) { if (o[k] < lo || o[k] > hi) return; continue; }
+        var ta = (lo - o[k]) / d[k], tb = (hi - o[k]) / d[k];
+        if (ta > tb) { var sw = ta; ta = tb; tb = sw; }
+        t0 = Math.max(t0, ta); t1 = Math.min(t1, tb);
+        if (t0 > t1) return;
       }
-      if (id === "doors" && view !== "doors") { var g = lerp(0, 10, S.door); var l = toScreen(-g, 0, 0), r = toScreen(g, DH, 0); x0 = l[0]; x1 = r[0]; }
-      var pad = 10;
-      if (sx >= x0 - pad && sx <= x1 + pad && sy >= y0 - pad && sy <= y1 + pad && zmin < bd) { bd = zmin; best = id; }
+      if (t0 < bt) { bt = t0; best = id; }
     });
-    return best;
+    return best ? [best, bt] : null;
   }
   function floorAt(sx, sy) {
-    var a = (sx - cx0) / cam.f, b = -(sy - cy0) / cam.f;
-    var dx = Rx * a + Ux * b + Fx, dy = Uy * b + Fy, dz = Rz * a + Uz * b + Fz;
-    if (dy > -0.02) return null;
-    var t = -cam.y / dy, p = { x: cam.x + dx * t, z: cam.z + dz * t };
+    var d = ray(sx, sy);
+    if (d[1] > -0.02) return null;
+    var t = -cam.y / d[1], p = { x: cam.x + d[0] * t, z: cam.z + d[2] * t, t: t };
     if (Math.abs(p.x) > HW + 1 || p.z < -2 || p.z > DEP + 0.5) return null;
     return p;
   }
   function tap(sx, sy) {
     if (busy) return;
     setBasis();
-    var id = hit(sx, sy);
+    var h = hit(sx, sy), p = floorAt(sx, sy), id = h && h[0];
+    if (id && p && p.t < h[1] - 0.5 && id !== view) id = null; // the floor in front of a thing is floor
     if (id) { if (id === view) { if (THINGS[id].href) actLink.click(); else act(); } else visit(id); return; }
-    var p = floorAt(sx, sy); if (!p) return;
+    if (!p) return;
     var q = inRoom({ x: p.x, z: p.z }), dx = q.x - cam.x, dz = q.z - cam.z, d = Math.sqrt(dx * dx + dz * dz);
     if (d < 0.4) return;
     var from = view; view = "inside"; setNote();
@@ -945,7 +959,7 @@
   });
 
   // ---------------------------------------------------------------- the loop
-  var raf = 0;
+  var raf = 0, idle = 0;
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
   function frame(now) {
     raf = 0;
@@ -960,8 +974,9 @@
       var mv = ((keys.f ? 1 : 0) - (keys.b ? 1 : 0)) * 3.2 * dt; if (mv) walk(mv);
       dirty = true;
     }
-    var alive = pose(clock);
-    if (dirty || !still) { render(); dirty = false; }
+    var alive = pose(clock), calm = !dirty && !alive && !tween && !busy && !S.sound;
+    idle = calm ? idle + 1 : 0;
+    if (dirty || (!still && !(calm && idle % 2))) { render(); dirty = false; }
     if (!document.hidden && (!still || tween || busy || alive)) kick(); else lastTime = 0;
   }
   function resize() {
@@ -979,6 +994,7 @@
   objs.forEach(function (o) { byId[o.id] = o; });
   setNote();
   resize();
+  if (performance.mark) performance.mark("hangar-ready"); // every control is wired from here on
   window.addEventListener("resize", resize);
   if (motionQuery.addEventListener) motionQuery.addEventListener("change", function () { still = motionQuery.matches; dirty = true; kick(); });
   document.addEventListener("visibilitychange", function () { if (!document.hidden) { dirty = true; kick(); } });
