@@ -162,6 +162,7 @@
       }
     }
     normals(o);
+    if (o.big) o.F.forEach(function (ff) { ff.big = true; });
     if (o.shade) for (fi = 0; fi < o.F.length; fi++) { // faces turned from the light are hatched
       f = o.F[fi]; if (f.tone || f.fill !== PAPER) continue;
       var m = Math.sqrt(f.n[0] * f.n[0] + f.n[1] * f.n[1] + f.n[2] * f.n[2]) || 1;
@@ -269,7 +270,7 @@
     line(o, [[-HW, DH + 0.05, -0.47], [HW, DH + 0.05, -0.47]], 1);
 
     // -- inside: the room's own surfaces (layer 1), hatched in its own shade
-    o = O("shell", 1); o.ls = 1;
+    o = O("shell", 1); o.ls = 1; o.big = true;
     plate(o, [[-HW, 0, 0], [HW, 0, 0], [HW, 0, DEP], [-HW, 0, DEP]], [0, 1, 0], 0, { tone: "floor", inside: true });
     plate(o, [[-HW, 0, DEP], [HW, 0, DEP], [HW, EAVE, DEP], [0, RIDGE, DEP], [-HW, EAVE, DEP]], [0, 0, -1], 0, { tone: "wall", inside: true });
     plate(o, [[-HW, 0, 0], [-HW, 0, DEP], [-HW, EAVE, DEP], [-HW, EAVE, 0]], [1, 0, 0], 0, { tone: "wall", inside: true });
@@ -313,9 +314,9 @@
     // light in the air: a few shafts, barely there
     o = O("shafts", 3.6); o.ls = 1;
     lights.forEach(function (q) {
-      q.forEach(function (c, i) { if (i % 2) return; var fpt = toFloor(c); line(o, [c, fpt], 0, { a: 0.22, dash: [2, 7] }); });
+      q.forEach(function (c, i) { if (i % 2) return; var fpt = toFloor(c); line(o, [c, fpt], 0, { a: 0.13 }); });
     });
-    [[-GAP, DH, 0], [GAP, DH, 0]].forEach(function (c) { line(o, [c, toFloor(c)], 0, { a: 0.28, dash: [2, 7] }); });
+    [[-GAP, DH, 0], [GAP, DH, 0]].forEach(function (c) { line(o, [c, toFloor(c)], 0, { a: 0.16 }); });
 
     // -- the bay: deliberately empty. A taxi line, a nose-wheel mark, chocks, tie-downs, corner marks.
     o = O("bay", 2); o.ls = 1;
@@ -544,36 +545,60 @@
   }
 
   // Hatching: shade is drawn, light is the paper left bare.
+  // Two families of lines, at slopes of 1 in 2 ("fall") and 2 in 1 ("rise"), so each fits a
+  // square tile exactly and the pattern repeats in device pixels with no transform: a rotated
+  // or scaled pattern is far slower to paint on a phone.
   var TONES = {
-    floor: { sp: 5, ang: -28, a: 0.27 },
-    wall:  { sp: 4.5, ang: 62, a: 0.27 },
-    roof:  { sp: 3.6, ang: 62, a: 0.42 },
-    side:  { sp: 3.4, ang: 62, a: 0.45 },
-    cloth: { sp: 4.2, ang: -28, a: 0.34 },
-    deep:  { sp: 2.8, ang: -28, a: 0.62, cross: true },
-    ext:   { sp: 4, ang: 62, a: 0.4 }
+    floor: { sp: 5, fall: true, a: 0.27 },
+    wall:  { sp: 4.5, rise: true, a: 0.27 },
+    roof:  { sp: 3.6, rise: true, a: 0.42 },
+    side:  { sp: 3.4, rise: true, a: 0.45 },
+    cloth: { sp: 4.2, fall: true, a: 0.34 },
+    deep:  { sp: 2.8, fall: true, rise: true, a: 0.62 },
+    ext:   { sp: 4, rise: true, a: 0.4 }
   };
-  function makePatterns() {
-    Object.keys(TONES).forEach(function (k) {
-      var t = TONES[k], s = Math.max(2, Math.round(t.sp * DPR)), lw = Math.max(1, Math.round(0.75 * DPR));
-      var c = document.createElement("canvas"); c.width = s; c.height = s;
-      var g = c.getContext("2d"); g.fillStyle = RED; g.fillRect(0, 0, s, lw);
-      if (t.cross) g.fillRect(0, 0, lw, s);
-      t.p = ctx.createPattern(c, "repeat");
-      if (t.p.setTransform && window.DOMMatrix) t.p.setTransform(new DOMMatrix().scale(1 / DPR).rotate(t.ang));
-    });
+  // Each tile is opaque, paper and ink already mixed at the strength wanted, so a hatched face is
+  // painted in one plain copy. Strengths are kept in steps of 1/24 and made when first needed.
+  function makePatterns() { Object.keys(TONES).forEach(function (k) { TONES[k].cache = {}; }); }
+  function hex(c) { c = c.replace("#", ""); return [parseInt(c.slice(0, 2), 16), parseInt(c.slice(2, 4), 16), parseInt(c.slice(4, 6), 16)]; }
+  var RGB_RED = hex(RED), RGB_PAPER = hex(PAPER);
+  function tonePattern(t, a) {
+    var step = Math.max(1, Math.min(24, Math.round(a * 24)));
+    if (t.cache[step]) return t.cache[step];
+    var c0 = Math.max(3, Math.round(t.sp * 1.118 * DPR)), n = 2 * c0, q, m = step / 24;
+    var c = document.createElement("canvas"); c.width = n; c.height = n;
+    var g = c.getContext("2d");
+    g.fillStyle = PAPER; g.fillRect(0, 0, n, n);
+    g.strokeStyle = "rgb(" + [0, 1, 2].map(function (i) { return Math.round(RGB_PAPER[i] + (RGB_RED[i] - RGB_PAPER[i]) * m); }).join(",") + ")";
+    g.lineWidth = Math.max(1, 0.8 * DPR); g.beginPath();
+    for (q = -4; q <= 4; q++) {
+      if (t.fall) { g.moveTo(-n, q * c0 - n / 2); g.lineTo(2 * n, q * c0 + n); }   // y = x/2 + q*c0
+      if (t.rise) { g.moveTo(q * c0 - n / 2, -n); g.lineTo(q * c0 + n, 2 * n); }   // x = y/2 + q*c0
+    }
+    g.stroke();
+    return (t.cache[step] = ctx.createPattern(c, "repeat"));
+  }
+  // The same hatching over the whole sheet, made once per strength: a hatched face is then a
+  // straight copy through its outline, which is far cheaper to paint than a repeating pattern.
+  function toneSheet(t, a) {
+    var step = Math.max(1, Math.min(24, Math.round(a * 24))), key = "s" + step;
+    if (t.cache[key]) return t.cache[key];
+    var c = document.createElement("canvas"); c.width = canvas.width; c.height = canvas.height;
+    var g = c.getContext("2d"); g.fillStyle = tonePattern(t, a); g.fillRect(0, 0, c.width, c.height);
+    return (t.cache[key] = c);
   }
 
   var order = [];
-  function fillPoly(f) {
-    ctx.beginPath(); ctx.moveTo(poly[0], poly[1]);
-    for (var k = 2; k < poly.length; k += 2) ctx.lineTo(poly[k], poly[k + 1]);
+  function fillPoly(f) { // in device pixels, so the hatching needs no transform
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.beginPath(); ctx.moveTo(poly[0] * DPR, poly[1] * DPR);
+    for (var k = 2; k < poly.length; k += 2) ctx.lineTo(poly[k] * DPR, poly[k + 1] * DPR);
     ctx.closePath();
-    ctx.globalAlpha = 1; ctx.fillStyle = f.fill || PAPER; ctx.fill();
-    if (f.tone) {
-      var t = TONES[f.tone], a = t.a * (f.inside ? E : 1);
-      if (a > 0.01) { ctx.globalAlpha = Math.min(1, a); ctx.fillStyle = t.p; ctx.fill(); }
-    }
+    var t = f.tone && TONES[f.tone], a = t ? t.a * (f.inside ? E : 1) : 0;
+    ctx.globalAlpha = 1;
+    if (a > 0.02 && f.big && Math.abs(E - 1) < 1e-3) { ctx.save(); ctx.clip(); ctx.drawImage(toneSheet(t, a), 0, 0); ctx.restore(); }
+    else { ctx.fillStyle = a > 0.02 ? tonePattern(t, a) : (f.fill || PAPER); ctx.fill(); }
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
   function drawObject(o) {
     var P = o.P, C = o.C, n = P.length, k, tx = o.t[0] - cam.x, ty = o.t[1] - cam.y, tz = o.t[2] - cam.z;
@@ -702,10 +727,11 @@
       SHC[k * 3] = dx * Rx + dz * Rz; SHC[k * 3 + 1] = dx * Ux + dy * Uy + dz * Uz; SHC[k * 3 + 2] = dx * Fx + dy * Fy + dz * Fz;
     }
     if (!clipPoly(SHC, SHI)) { ctx.restore(); return; }
-    ctx.beginPath(); ctx.moveTo(poly[0], poly[1]);
-    for (k = 2; k < poly.length; k += 2) ctx.lineTo(poly[k], poly[k + 1]);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.beginPath(); ctx.moveTo(poly[0] * DPR, poly[1] * DPR);
+    for (k = 2; k < poly.length; k += 2) ctx.lineTo(poly[k] * DPR, poly[k + 1] * DPR);
     ctx.closePath();
-    ctx.globalAlpha = 0.6; ctx.fillStyle = TONES.deep.p; ctx.fill();
+    ctx.globalAlpha = 1; ctx.fillStyle = tonePattern(TONES.deep, 0.42); ctx.fill();
     ctx.restore();
   }
   // Leaving: the paper comes up from the blow and takes the room with it.
@@ -936,6 +962,7 @@
   }
   function placeSpot() {
     if (view === "threshold" || view === "crossing" || view === "gone") { spotRect = null; return; }
+    setBasis(); // the camera may have just cut to a new place
     var r;
     if (view === "bench" || view === "lifting") {
       var hp = (S.hammer || HAMMER_REST).p;

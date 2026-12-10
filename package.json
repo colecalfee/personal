@@ -6,9 +6,11 @@
   "scripts": {
     "build": "eleventy",
     "dev": "eleventy --serve --port 8080",
-    "test": "node tests/site.e2e.cjs && node tests/landing.e2e.cjs && node tests/screens.e2e.cjs && node tests/colorway.e2e.cjs && node tests/prints.e2e.cjs && node tests/hangar.e2e.cjs",
+    "test": "node tests/site.e2e.cjs && node tests/landing.e2e.cjs && node tests/screens.e2e.cjs && node tests/colorway.e2e.cjs && node tests/prints.e2e.cjs && node tests/hangar.e2e.cjs && node tests/hangar-arrival.e2e.cjs",
     "test:hangar": "node tests/hangar.e2e.cjs",
     "perf:hangar": "node tests/hangar.perf.cjs",
+    "test:arrival": "node tests/hangar-arrival.e2e.cjs",
+    "perf:arrival": "node tests/hangar-arrival.perf.cjs",
     "test:routes": "node tests/routes.e2e.cjs"
   },
   "engines": {

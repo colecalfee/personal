@@ -318,7 +318,9 @@ async function useThing(page, id, how, where) {
     try {
       const base = process.env.HANGAR_BASE || "origin/main";
       const changed = execFileSync("git", ["diff", "--name-only", `${base}...HEAD`, "--", "src", "site", "functions", "lib", "eleventy.config.js"], { encoding: "utf8" }).trim().split("\n").filter(Boolean);
-      const allowed = new Set(["src/hangar/index.njk", "src/assets/js/hangar.js", "site/hangar/index.html", "site/js/hangar.js"]);
+      const allowed = new Set(["src/hangar/index.njk", "src/assets/js/hangar.js", "site/hangar/index.html", "site/js/hangar.js",
+        // Revision 002 (/hangar/arrival/) sits beside it on its own route
+        "src/hangar/arrival/index.njk", "src/assets/js/hangar-arrival.js", "site/hangar/arrival/index.html", "site/js/hangar-arrival.js"]);
       const extra = changed.filter(f => !allowed.has(f));
       ok(!extra.length, where, `this branch changes existing files: ${extra.join(", ")}`);
       notes.push(`against ${base}, the built site differs only by: ${changed.join(", ") || "(nothing)"}`);

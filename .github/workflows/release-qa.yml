@@ -116,6 +116,15 @@ jobs:
         env:
           BASE_URL: http://127.0.0.1:4173
         run: node tests/hangar.perf.cjs
+      - name: "Revision 002, Arrival: threshold, Enter four ways, reduced motion, the hammer by mouse, touch and keyboard"
+        env:
+          BASE_URL: http://127.0.0.1:4173
+          SCREENSHOTS: release-screenshots
+        run: node tests/hangar-arrival.e2e.cjs
+      - name: "Revision 002, Arrival: performance budget"
+        env:
+          BASE_URL: http://127.0.0.1:4173
+        run: node tests/hangar-arrival.perf.cjs
       - name: Save screenshots
         if: always()
         uses: actions/upload-artifact@v4

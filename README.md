@@ -21,6 +21,7 @@ to `site/`, which is what Cloudflare Pages publishes.
 | `/info/` | `src/info/index.njk`: About: short biography, Substack, Instagram and email link, styled inline like `/` |
 | `/404.html`, `/sitemap.xml`, `/robots.txt` | `src/` |
 | `/hangar/` | `src/hangar/index.njk` and `src/assets/js/hangar.js`: The Hangar, under review (see The Hangar) |
+| `/hangar/arrival/` | `src/hangar/arrival/index.njk` and `src/assets/js/hangar-arrival.js`: The Hangar, Revision 002, a private preview (see The Hangar, Revision 002) |
 
 Site-wide settings (email, Instagram, location, the discipline list,
 analytics) are in `src/_data/site.js`. `/` and `/info/` carry their own CSS inline;
@@ -123,6 +124,41 @@ becomes the home page is decided after review.
   seven desktop, tablet and iPhone sizes; each of the six things by mouse, touch and keyboard;
   the drawing itself by mouse and fingers; reduced motion; sound off by default; no console
   errors, no scrolling; the outside addresses; and that the rest of the site is untouched.
+
+## The Hangar, Revision 002: Arrival
+
+`/hangar/arrival/` rebuilds the opening (commission C-0034). Revision 001 stays at `/hangar/`,
+unchanged, for comparison. Like it, this page is linked from nowhere, is not in the sitemap and
+answers `noindex, nofollow`.
+
+- **The threshold.** The page opens outside, on the apron in front of the hangar's doors, which
+  are closed but for a gap at the middle. Through the gap the inside looks dark, as it does from
+  daylight. The only control is Enter, a real button; the Enter key and the Space bar work too.
+  A windsock stirs; nothing else moves.
+- **The crossing.** Enter walks you in along the taxi line, through the gap, at eye level
+  (1.6 m), in about four seconds. As the doorway passes the frame widens and the inside lightens,
+  as your eyes would adjust. With `prefers-reduced-motion: reduce` it is a direct cut to the room.
+- **The room.** The same hangar as Revision 001 (30 × 20 m, eave 6.6 m, ridge 9.2 m, 20 × 6 m door).
+  Shade is hatching and light is bare paper: daylight from the gap and the roof lights lies on
+  the floor, and your own shadow lies in it. One covered car is close enough to cut into the
+  frame, the other is further in, and the aircraft bay between is empty: a taxi line, a
+  nose-wheel mark, chocks, tie-downs. Neither car is uncovered, named or linked.
+- **The workbench.** At the back wall, under a lamp, with Revision 001's section pinned above it
+  as a drawing on the wall. Click or tap it (the cursor changes) to walk there; there the hammer
+  carries a paper tag that reads Freeman. Pick it up: it lifts, swings, strikes the nail, and the
+  paper comes up from the blow and takes you to Freeman General Contracting
+  (`https://www.freemangc.com/`, as on `/info/`). Escape, or a click elsewhere, steps back.
+- **Looking around.** Drag (or swipe) to look; the arrow keys or WASD turn and take a step.
+  There is no text over the room: no labels, keynotes, compass or help.
+- **Keyboard and screen readers.** After Enter, focus moves to one control, Walk to the
+  workbench, then Pick up the hammer (Freeman General Contracting). A short description of the
+  room is read out on arrival. The outline of that control shows only for the keyboard.
+- **Silent.** There is no sound in this revision: no audio element, no audio context, no files.
+- **Drawn the same way as Revision 001:** the model in metres projected to a canvas each frame,
+  no library and no image, one ink (`--red`, `#c4161c`) on the site's paper.
+- **Tests and performance.** `node tests/hangar-arrival.e2e.cjs` and
+  `node tests/hangar-arrival.perf.cjs` (both in Site QA); the measurements are in
+  `docs/hangar-arrival.md`.
 
 ## Prints
 
