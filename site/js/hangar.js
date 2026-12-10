@@ -31,7 +31,10 @@
   var LINKS = {
     bench: "https://www.freemangc.com/",              // as on /info/ and /work/freeman-general-contracting/
     computer: "https://ex-tangerina.com/",             // as on /info/
-    doors: "https://colemanvii.github.io/emberwing/"   // "Play Emberwing" in the emberwing README
+    // Emberwing has no working public address yet: the one in its README
+    // (colemanvii.github.io/emberwing/) answers 404, and ex-tangerina.com/emberwing/ does too.
+    // Until Cole names one, the doors open and close and lead nowhere. Put the address here.
+    doors: null
   };
 
   var HW = 15, DEP = 20, EAVE = 6.6, RIDGE = 9.2, DW = 10, DH = 6;
@@ -155,6 +158,7 @@
   }
 
   // ---------------------------------------------------------------- the room
+  var planeShift = 0;
   var S = { door: 0.32, hammer: 0, awake: 0, sound: false, wave: 0 }; // what is alive in the drawing
   var lerp = function (a, b, t) { return a + (b - a) * t; };
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
@@ -491,7 +495,7 @@
     }
     // plane and windsock
     var tt = still ? 21 : time;
-    o = byId.plane; var lap = (tt * 0.021) % 1; o.t[0] = -900 + lap * 1800; o.t[1] = 46 + 10 * Math.sin(lap * 6.28); o.t[2] = -420;
+    o = byId.plane; var lap = (((tt * 0.021 + planeShift) % 1) + 1) % 1; o.t[0] = -900 + lap * 1800; o.t[1] = 46 + 10 * Math.sin(lap * 6.28); o.t[2] = -420;
     o = byId.sock; P = o.P; var sw = still ? 0 : Math.sin(tt * 1.3) * 0.18 + Math.sin(tt * 3.1) * 0.06;
     P[4] = 5.7 + sw; P[7] = 5.2 + sw; P[5] = -30 + sw; P[8] = -30 + sw;
     // covers
@@ -727,11 +731,12 @@
     actLink.hidden = true; actBtn.hidden = true;
     if (s) {
       noteH.textContent = s.title;
-      noteP.textContent = view === "sound" ? (S.sound ? "On. Room tone." : "Off.") : (s.touchedOnce && s.after ? s.after : s.line);
+      var open = S.door > 0.9;
+      noteP.textContent = view === "sound" ? (S.sound ? "On. Room tone." : "Off.") : view === "doors" && !s.href ? (open ? "Emberwing. Open." : s.line) : (s.touchedOnce && s.after ? s.after : s.line);
       if (s.href) { actLink.hidden = false; actLink.href = s.href; actLink.textContent = s.act; }
       else {
         actBtn.hidden = false;
-        actBtn.textContent = view === "sound" ? (S.sound ? "Turn the sound off" : "Turn the sound on") : s.act;
+        actBtn.textContent = view === "sound" ? (S.sound ? "Turn the sound off" : "Turn the sound on") : view === "doors" && open ? "Close the doors" : s.act;
         if (view === "sound") actBtn.setAttribute("aria-pressed", S.sound ? "true" : "false"); else actBtn.removeAttribute("aria-pressed");
       }
       way.textContent = "Step back";
@@ -767,7 +772,14 @@
   function act() {
     var s = THINGS[view]; if (!s || busy) return;
     if (view === "bench") run("hammer", 1, 0.9, function () { leave(s.href); });
-    else if (view === "doors") run("door", 1, 1.5, function () { leave(s.href); });
+    else if (view === "doors") {
+      if (s.href) run("door", 1, 1.5, function () { leave(s.href); });
+      else { // no address yet: the doors simply open on the runway, and the aircraft passes
+        var opening = S.door < 0.9;
+        if (opening) planeShift = 0.36 - (clock * 0.021) % 1;
+        run("door", opening ? 1 : 0.32, 1.5, setNote);
+      }
+    }
     else if (view === "computer") { S.awake = 1; dirty = true; kick(); if (still) leave(s.href); else setTimeout(function () { leave(s.href); }, 650); }
     else if (view === "sound") { setSound(!S.sound); setNote(); }
     else { byId[view].touched = clock; s.touchedOnce = true; if (still) byId[view].touched = null; setNote(); dirty = true; kick(); }

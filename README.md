@@ -101,11 +101,11 @@ becomes the home page is decided after review.
   | 01 | Workbench | Pick up the hammer: it lifts, then leads to Freeman General Contracting (`https://www.freemangc.com/`, as on `/info/`) |
   | 02 | Scout | Stays under its cover. Touch the cover and the cloth ripples. It leads nowhere and is not explained |
   | 03 | 911 | Stays under its cover: "An unrealized ambition." Touch the cover and the cloth ripples. No badge, no link |
-  | 04 | Hangar doors | Open the doors: they slide open, then lead to Emberwing (the address in the emberwing README) |
+  | 04 | Hangar doors | Open the doors: they slide open on the runway and an aircraft passes; they close again. Emberwing has no working public address yet (the one in its README answers 404), so the doors lead nowhere until `LINKS.doors` is set |
   | 05 | Sound system | Turns the sound on and off. Off until the visitor turns it on |
   | 06 | Computer | Wake the computer: the screen lights, then leads to Tangerine (`https://ex-tangerina.com/`, as on `/info/`) |
 
-  The three outside addresses are in one place, `LINKS` at the top of `hangar.js`.
+  The outside addresses are in one place, `LINKS` at the top of `hangar.js`.
 - **Moving.** Drag to look, tap or click the floor to walk there, tap a thing (or its
   keynote) to go to it and tap it again to use it; two fingers or the wheel move in and out;
   arrow keys or WASD turn and walk; Escape steps back out. The six keynotes are real buttons
@@ -122,7 +122,7 @@ becomes the home page is decided after review.
 - **Tests.** `node tests/hangar.e2e.cjs` (also part of `npm test` and of Site QA): loads at
   seven desktop, tablet and iPhone sizes; each of the six things by mouse, touch and keyboard;
   the drawing itself by mouse and fingers; reduced motion; sound off by default; no console
-  errors, no scrolling; the three outside addresses; and that the rest of the site is untouched.
+  errors, no scrolling; the outside addresses; and that the rest of the site is untouched.
 
 ## Prints
 

@@ -67,3 +67,11 @@ The budgets were written into the script before the first run.
   something changes.
 - **Memory** does not grow with use: the model is built once, and a tour of all six things
   leaves 2.9 MB after a collection.
+
+## Later runs
+
+The figures above are the first run, on commit `bf55ed8`. After the doors were changed to
+open and close inside the room, a second run on the same machine gave: script 16.9 KB,
+transfer 41.7 KB, first drawn frame 870 ms, interactive 813 ms, longest task 109 ms, draw
+time 3.5 ms median and 8.0 ms at the 95th percentile, heap after the tour 4.2 MB, and 10%
+of frames later than 33 ms on the throttled phone profile. Every budget was met in both.

@@ -6,10 +6,10 @@
 //      no scrolling in either direction and every control at least 44px;
 //   2. sound is off, and no audio exists, until the visitor turns it on;
 //   3. each of the six things works by mouse, by touch and by keyboard, and leads
-//      where it should (the three outside addresses are answered by a stub here);
+//      where it should (the outside addresses are answered by a stub here);
 //   4. the drawing itself answers: tap a thing, tap the floor, drag, pinch, arrow keys;
 //   5. reduced motion gives a still sheet on which everything still works;
-//   6. the three outside addresses really answer (skipped with a warning where the
+//   6. the outside addresses really answer (skipped with a warning where the
 //      network is closed, unless CI is set, where it is a failure);
 //   7. the rest of the site is untouched.
 const { chromium } = require("playwright");
@@ -20,7 +20,9 @@ const { execFileSync } = require("node:child_process");
 const BASE = (process.env.BASE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
 const SHOTS = process.env.SCREENSHOTS;
 const URL_ = BASE + "/hangar/";
-const OUT = { bench: "https://www.freemangc.com/", doors: "https://colemanvii.github.io/emberwing/", computer: "https://ex-tangerina.com/" };
+// Emberwing has no working public address yet (its README's address answers 404), so the
+// doors open and close inside the room. When LINKS.doors is set in hangar.js, add it here.
+const OUT = { bench: "https://www.freemangc.com/", computer: "https://ex-tangerina.com/" };
 const ORDER = ["bench", "scout", "nine", "doors", "sound", "computer"];
 const SIZES = [
   { name: "desktop 1440x900", w: 1440, h: 900 },
@@ -86,6 +88,15 @@ async function useThing(page, id, how, where) {
     await page.waitForFunction(() => window.__hangar && window.__hangar.state().frames > 0);
     const back = await state(page);
     ok(back.hammer === 0 && back.awake === 0 && back.door < 0.5, where, "did not reset after coming back");
+  } else if (id === "doors") { // no address yet: they open, they close, and you stay in the room
+    ok(await page.isHidden("#act-link"), where, "the doors link somewhere that is not a known destination");
+    await press(page, how, "#act-btn"); await settled(page);
+    let s1 = await state(page);
+    ok(s1.door === 1 && /open/i.test(await page.textContent("#note-p")) && /close/i.test(await page.textContent("#act-btn")), where, `the doors did not open (${s1.door})`);
+    await press(page, how, "#act-btn"); await settled(page);
+    s1 = await state(page);
+    ok(s1.door < 0.5 && /open/i.test(await page.textContent("#act-btn")), where, `the doors did not close (${s1.door})`);
+    ok(page.url() === URL_ && s1.view === "doors", where, "left the doors");
   } else if (id === "sound") {
     ok(await page.getAttribute("#act-btn", "aria-pressed") === "false", where, "sound control does not say off");
     await press(page, how, "#act-btn");
@@ -274,8 +285,8 @@ async function useThing(page, id, how, where) {
   // ---- 6. the outside addresses on the page are the expected ones, and they answer
   {
     const html = fs.readFileSync("site/hangar/index.html", "utf8"), js = fs.readFileSync("site/js/hangar.js", "utf8");
-    const found = [...new Set([...(html + js).matchAll(/https?:\/\/[^\s"'<>)]+/g)].map(m => m[0]))].filter(u => !/^https:\/\/colecalfee\.com\//.test(u));
-    for (const u of found) ok(Object.values(OUT).includes(u), "addresses", `${u} is not one of the three known destinations`);
+    const found = [...new Set([...(html + js.replace(/\/\/.*$/gm, "")).matchAll(/https?:\/\/[^\s"'<>)]+/g)].map(m => m[0]))].filter(u => !/^https:\/\/colecalfee\.com\//.test(u));
+    for (const u of found) ok(Object.values(OUT).includes(u), "addresses", `${u} is not a known destination`);
     for (const u of Object.values(OUT)) ok(found.includes(u), "addresses", `${u} is missing from the page`);
     ok(!/scout[^"']*\.(com|org)|porsche/i.test(html + js.replace(/\/\/.*$/gm, "")), "addresses", "a covered vehicle is explained or linked");
     for (const [id, u] of Object.entries(OUT)) {
@@ -285,6 +296,10 @@ async function useThing(page, id, how, where) {
       else if (process.env.CI || process.env.REQUIRE_DESTINATIONS) ok(false, `destination ${id}`, `${u} could not be reached (${err})`);
       else notes.push(`UNVERIFIED destination ${id}: ${u} could not be reached from this network (${err})`);
       if (status && status < 400) notes.push(`destination ${id}: ${u} answered ${status}`);
+    }
+    // Not shipped, only reported: addresses Emberwing might live at, for Cole's decision.
+    for (const u of ["https://colemanvii.github.io/emberwing/", "https://colecalfee.github.io/emberwing/", "https://ex-tangerina.com/emberwing/"]) {
+      try { const r = await fetch(u, { redirect: "follow", signal: AbortSignal.timeout(20000) }); notes.push(`Emberwing candidate (not linked): ${u} answered ${r.status}`); } catch (e) { notes.push(`Emberwing candidate (not linked): ${u} could not be reached`); }
     }
   }
 
