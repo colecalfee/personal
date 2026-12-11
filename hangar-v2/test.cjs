@@ -31,7 +31,7 @@ const scroll = p => p.evaluate(() => [document.scrollingElement.scrollHeight > i
     // table by pointer/touch
     const r = s.rects.table; const cx = (r[0] + r[2]) / 2, cy = (r[1] + r[3]) / 2;
     if (mode === 'touch') await p.touchscreen.tap(cx, cy); else await p.mouse.click(cx, cy);
-    await waitView(p, 'table'); await p.waitForTimeout(600); await t.shot('3-table');
+    await waitView(p, 'table'); await t.shot('3a-table'); await p.waitForTimeout(1100); await t.shot('3-table');
     R.push([name, 'drawing visible', await p.isVisible('#drawing img'), 'focused', await p.evaluate(() => document.activeElement.textContent.trim())]);
     await p.click('#drawing [data-back]'); await waitView(p, 'room');
     s = await st(p); const rb = s.rects.bench;

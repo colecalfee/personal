@@ -865,13 +865,14 @@
   function benchPose() {
     var f = fRoom(), portrait = H > W * 1.1, span = portrait ? 2.2 : 4.4;
     var d = clamp(span * f / (0.86 * W), 1.6, 4.4);
-    return { x: portrait ? 4.6 : 4.0, y: 1.6, z: 19.95 - d, yaw: portrait ? 0.08 : 0, pitch: portrait ? -0.2 : -0.14, f: f, cy: portrait ? 0.34 : 0.42 };
+    return { x: portrait ? 4.3 : 3.7, y: 1.6, z: 19.95 - d - (portrait ? 1.4 : 1.6), yaw: portrait ? 0.1 : 0.02, pitch: portrait ? -0.16 : -0.09, f: f, cy: portrait ? 0.36 : 0.46 };
   }
   function tablePose() {
     // standing where the stool was, looking down at the board
     var f = fRoom(), portrait = H > W * 1.1;
     var cxT = (DRAFT.x0 + DRAFT.x1) / 2;
-    return { x: cxT + 0.05, y: 1.62, z: DRAFT.z0 - (portrait ? 1.55 : 1.35), yaw: 0.02, pitch: -0.42, f: f, cy: portrait ? 0.3 : 0.4 };
+    return portrait ? { x: cxT + 0.05, y: 1.62, z: DRAFT.z0 - 1.55, yaw: 0.02, pitch: -0.42, f: f, cy: 0.3 }
+      : { x: cxT + 0.2, y: 1.62, z: DRAFT.z0 - 2.3, yaw: 0.3, pitch: -0.3, f: f, cy: 0.46 };
   }
   function setCam(p) { for (var k in p) cam[k] = p[k]; }
 
@@ -937,7 +938,9 @@
       dirty = true; kick();
     };
     if (still) { setCam(to); done(); return; }
-    glide(to, W < 600 ? 3.4 : 3.8, done, crossing({ x: cam.x, z: cam.z, yaw: cam.yaw, pitch: cam.pitch, f: cam.f, cy: cam.cy }, to));
+    // the held breath: the word goes, nothing moves for a moment, then the walk in
+    var from = { x: cam.x, z: cam.z, yaw: cam.yaw, pitch: cam.pitch, f: cam.f, cy: cam.cy };
+    setTimeout(function () { glide(to, W < 600 ? 3.4 : 3.8, done, crossing(from, to)); }, 650);
   }
   function openPanel(panel) {
     panel.hidden = false;
@@ -953,7 +956,8 @@
     glide(to, where === "table" ? 2.0 : 2.2, function () {
       view = where; busy = false; dirty = true;
       desc.textContent = where === "table" ? "At the drafting table. The drawing on the board is Western sketchbook I." : "At the workbench. A Freeman folder lies by the hammer, and a crate marked Tangerine stands under the bench.";
-      openPanel(where === "table" ? drawingPanel : benchPanel);
+      // a moment at the table before the sheet comes up
+      setTimeout(function () { if (view === where) openPanel(where === "table" ? drawingPanel : benchPanel); }, still ? 0 : 600);
     });
   }
   function stepBack() {
@@ -1098,6 +1102,46 @@
   spotT.addEventListener("focus", function () { faceIfHidden("table", TABLE_C); });
   spotB.addEventListener("focus", function () { faceIfHidden("bench", BENCH_C); });
 
+  // ---------------------------------------------------------------- dust in the light
+  // Specks drifting in the sun that comes through the gap in the doors. On their own canvas,
+  // so the room is not redrawn for them. None while outside, and none with reduced motion.
+  var dustC = document.getElementById("dust"), dctx = dustC && dustC.getContext("2d"), DUST = [], dustRaf = 0, dustLast = 0;
+  (function () {
+    var seed = 7; var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    for (var i = 0; i < 90; i++) {
+      var gx = (rnd() * 2 - 1) * GAP * 1.1, gy = rnd() * DH, t = rnd() * 14;
+      var p = [gx + L[0] * t, gy + L[1] * t, L[2] * t];
+      if (p[1] < 0.15) { p[1] = 0.15 + rnd() * 1.5; }
+      DUST.push({ p: p, ph: rnd() * 6.28, sp: 0.15 + rnd() * 0.35, r: 0.5 + rnd() * 0.9 });
+    }
+  })();
+  function dustFrame(now) {
+    dustRaf = 0;
+    if (!dctx) return;
+    var inside = view !== "threshold" && view !== "crossing" || (view === "crossing" && cam.z > -1);
+    if (still || !inside || document.hidden) { dctx.clearRect(0, 0, dustC.width, dustC.height); return; }
+    if (now - dustLast > 30) {
+      dustLast = now;
+      var t = now / 1000;
+      dctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      dctx.clearRect(0, 0, W, H);
+      dctx.fillStyle = RED;
+      setBasis();
+      for (var i = 0; i < DUST.length; i++) {
+        var d = DUST[i];
+        var x = d.p[0] + Math.sin(t * d.sp + d.ph) * 0.25, y = d.p[1] + Math.sin(t * d.sp * 0.7 + d.ph * 2) * 0.18 + ((t * 0.02 * d.sp + d.ph) % 1) * -0.1, z = d.p[2] + Math.cos(t * d.sp * 0.5 + d.ph) * 0.25;
+        var q = toScreen(x, y, z);
+        if (q[2] < 0.4 || q[0] < 0 || q[0] > W || q[1] < 0 || q[1] > H) continue;
+        var rr = Math.max(0.6, Math.min(2.2, d.r * cam.f / q[2] * 0.004));
+        dctx.globalAlpha = 0.35 + 0.35 * (0.5 + 0.5 * Math.sin(t * 0.9 + d.ph * 3));
+        dctx.beginPath(); dctx.arc(q[0], q[1], rr, 0, 6.283); dctx.fill();
+      }
+    }
+    dustRaf = requestAnimationFrame(dustFrame);
+  }
+  function dustKick() { if (!dustRaf) dustRaf = requestAnimationFrame(dustFrame); }
+  document.addEventListener("visibilitychange", dustKick);
+
   // ---------------------------------------------------------------- the loop
   var raf = 0, last = 0, idle = 0;
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
@@ -1111,6 +1155,7 @@
     if (sockMoves) poseSock(clock);
     poseHammer();
     if (moving || lifting || dirty || (sockMoves && (idle++ & 1) === 0)) { render(); dirty = false; }
+    dustKick();
     if (moving || lifting || sockMoves || tween) raf = requestAnimationFrame(frame); else last = 0;
   }
   function poseSock(t) {
@@ -1122,6 +1167,7 @@
     var vv = window.visualViewport; if (vv && vv.scale === 1) { W = Math.round(vv.width); H = Math.round(vv.height); }
     DPR = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    if (dustC) { dustC.width = canvas.width; dustC.height = canvas.height; dustLast = 0; }
     makePatterns();
     if (view === "threshold") setCam(thresholdPose());
     else if (view === "room" && !tween) { var r = roomPose(); cam.f = r.f; cam.cy = r.cy; }

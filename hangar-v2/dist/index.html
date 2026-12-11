@@ -18,6 +18,7 @@ button,a{color:inherit;font:inherit;text-transform:inherit;-webkit-tap-highlight
 button{background:none;border:0;padding:0;margin:0;cursor:pointer;border-radius:0}
 a{text-underline-offset:4px}
 main{position:fixed;inset:0;height:100%;height:100svh;overflow:hidden}
+#dust{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 /* The threshold: one control. */
@@ -44,7 +45,7 @@ main{position:fixed;inset:0;height:100%;height:100svh;overflow:hidden}
 .panel{position:absolute;z-index:4;background:var(--paper);border:1px solid var(--red);opacity:0;transition:opacity .5s ease}
 .panel.open{opacity:1}
 [hidden]{display:none!important}
-#drawing{left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,calc(100vw - 32px));max-height:calc(100svh - 96px);padding:14px 14px 10px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 0 var(--red)}
+#drawing{right:max(16px,5vw);top:50%;transform:translateY(-50%);width:min(560px,calc(100vw - 32px),52vw);max-height:calc(100svh - 96px);padding:14px 14px 10px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 0 var(--red)}
 #drawing img{display:block;width:100%;height:auto;max-height:calc(100svh - 200px);object-fit:contain;background:#f3eee4}
 .cap{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center;letter-spacing:.08em}
 .cap .t{font-size:12px}
@@ -60,7 +61,7 @@ main{position:fixed;inset:0;height:100%;height:100svh;overflow:hidden}
 #direct{inset:0;border:0;z-index:6;padding:max(24px,env(safe-area-inset-top)) 20px 24px;overflow:auto;display:flex;align-items:center;justify-content:center}
 #direct .in{width:min(420px,100%)}
 @media (max-width:600px) and (orientation:portrait){
-  #drawing{top:auto;bottom:64px;transform:translateX(-50%);max-height:calc(100svh - 140px)}
+  #drawing{left:16px;right:16px;width:auto;top:auto;bottom:64px;transform:none;max-height:calc(100svh - 140px)}
   #drawing img{max-height:calc(100svh - 260px)}
   #benchwork{left:16px;right:16px;top:auto;bottom:64px;transform:none;width:auto}
 }
@@ -72,6 +73,7 @@ main{position:fixed;inset:0;height:100%;height:100svh;overflow:hidden}
 <main>
 <h1 class="vh">The Hangar</h1>
 <canvas id="scene" aria-hidden="true"></canvas>
+<canvas id="dust" aria-hidden="true"></canvas>
 <div id="threshold">
 <p class="vh">Outside a hangar, on the apron in front of its doors. The doors are closed but for a gap at the middle.</p>
 <button type="button" id="enter">Enter</button>
@@ -998,13 +1000,14 @@ main{position:fixed;inset:0;height:100%;height:100svh;overflow:hidden}
   function benchPose() {
     var f = fRoom(), portrait = H > W * 1.1, span = portrait ? 2.2 : 4.4;
     var d = clamp(span * f / (0.86 * W), 1.6, 4.4);
-    return { x: portrait ? 4.6 : 4.0, y: 1.6, z: 19.95 - d, yaw: portrait ? 0.08 : 0, pitch: portrait ? -0.2 : -0.14, f: f, cy: portrait ? 0.34 : 0.42 };
+    return { x: portrait ? 4.3 : 3.7, y: 1.6, z: 19.95 - d - (portrait ? 1.4 : 1.6), yaw: portrait ? 0.1 : 0.02, pitch: portrait ? -0.16 : -0.09, f: f, cy: portrait ? 0.36 : 0.46 };
   }
   function tablePose() {
     // standing where the stool was, looking down at the board
     var f = fRoom(), portrait = H > W * 1.1;
     var cxT = (DRAFT.x0 + DRAFT.x1) / 2;
-    return { x: cxT + 0.05, y: 1.62, z: DRAFT.z0 - (portrait ? 1.55 : 1.35), yaw: 0.02, pitch: -0.42, f: f, cy: portrait ? 0.3 : 0.4 };
+    return portrait ? { x: cxT + 0.05, y: 1.62, z: DRAFT.z0 - 1.55, yaw: 0.02, pitch: -0.42, f: f, cy: 0.3 }
+      : { x: cxT + 0.2, y: 1.62, z: DRAFT.z0 - 2.3, yaw: 0.3, pitch: -0.3, f: f, cy: 0.46 };
   }
   function setCam(p) { for (var k in p) cam[k] = p[k]; }
 
@@ -1070,7 +1073,9 @@ main{position:fixed;inset:0;height:100%;height:100svh;overflow:hidden}
       dirty = true; kick();
     };
     if (still) { setCam(to); done(); return; }
-    glide(to, W < 600 ? 3.4 : 3.8, done, crossing({ x: cam.x, z: cam.z, yaw: cam.yaw, pitch: cam.pitch, f: cam.f, cy: cam.cy }, to));
+    // the held breath: the word goes, nothing moves for a moment, then the walk in
+    var from = { x: cam.x, z: cam.z, yaw: cam.yaw, pitch: cam.pitch, f: cam.f, cy: cam.cy };
+    setTimeout(function () { glide(to, W < 600 ? 3.4 : 3.8, done, crossing(from, to)); }, 650);
   }
   function openPanel(panel) {
     panel.hidden = false;
@@ -1086,7 +1091,8 @@ main{position:fixed;inset:0;height:100%;height:100svh;overflow:hidden}
     glide(to, where === "table" ? 2.0 : 2.2, function () {
       view = where; busy = false; dirty = true;
       desc.textContent = where === "table" ? "At the drafting table. The drawing on the board is Western sketchbook I." : "At the workbench. A Freeman folder lies by the hammer, and a crate marked Tangerine stands under the bench.";
-      openPanel(where === "table" ? drawingPanel : benchPanel);
+      // a moment at the table before the sheet comes up
+      setTimeout(function () { if (view === where) openPanel(where === "table" ? drawingPanel : benchPanel); }, still ? 0 : 600);
     });
   }
   function stepBack() {
@@ -1231,6 +1237,46 @@ main{position:fixed;inset:0;height:100%;height:100svh;overflow:hidden}
   spotT.addEventListener("focus", function () { faceIfHidden("table", TABLE_C); });
   spotB.addEventListener("focus", function () { faceIfHidden("bench", BENCH_C); });
 
+  // ---------------------------------------------------------------- dust in the light
+  // Specks drifting in the sun that comes through the gap in the doors. On their own canvas,
+  // so the room is not redrawn for them. None while outside, and none with reduced motion.
+  var dustC = document.getElementById("dust"), dctx = dustC && dustC.getContext("2d"), DUST = [], dustRaf = 0, dustLast = 0;
+  (function () {
+    var seed = 7; var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    for (var i = 0; i < 90; i++) {
+      var gx = (rnd() * 2 - 1) * GAP * 1.1, gy = rnd() * DH, t = rnd() * 14;
+      var p = [gx + L[0] * t, gy + L[1] * t, L[2] * t];
+      if (p[1] < 0.15) { p[1] = 0.15 + rnd() * 1.5; }
+      DUST.push({ p: p, ph: rnd() * 6.28, sp: 0.15 + rnd() * 0.35, r: 0.5 + rnd() * 0.9 });
+    }
+  })();
+  function dustFrame(now) {
+    dustRaf = 0;
+    if (!dctx) return;
+    var inside = view !== "threshold" && view !== "crossing" || (view === "crossing" && cam.z > -1);
+    if (still || !inside || document.hidden) { dctx.clearRect(0, 0, dustC.width, dustC.height); return; }
+    if (now - dustLast > 30) {
+      dustLast = now;
+      var t = now / 1000;
+      dctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      dctx.clearRect(0, 0, W, H);
+      dctx.fillStyle = RED;
+      setBasis();
+      for (var i = 0; i < DUST.length; i++) {
+        var d = DUST[i];
+        var x = d.p[0] + Math.sin(t * d.sp + d.ph) * 0.25, y = d.p[1] + Math.sin(t * d.sp * 0.7 + d.ph * 2) * 0.18 + ((t * 0.02 * d.sp + d.ph) % 1) * -0.1, z = d.p[2] + Math.cos(t * d.sp * 0.5 + d.ph) * 0.25;
+        var q = toScreen(x, y, z);
+        if (q[2] < 0.4 || q[0] < 0 || q[0] > W || q[1] < 0 || q[1] > H) continue;
+        var rr = Math.max(0.6, Math.min(2.2, d.r * cam.f / q[2] * 0.004));
+        dctx.globalAlpha = 0.35 + 0.35 * (0.5 + 0.5 * Math.sin(t * 0.9 + d.ph * 3));
+        dctx.beginPath(); dctx.arc(q[0], q[1], rr, 0, 6.283); dctx.fill();
+      }
+    }
+    dustRaf = requestAnimationFrame(dustFrame);
+  }
+  function dustKick() { if (!dustRaf) dustRaf = requestAnimationFrame(dustFrame); }
+  document.addEventListener("visibilitychange", dustKick);
+
   // ---------------------------------------------------------------- the loop
   var raf = 0, last = 0, idle = 0;
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
@@ -1244,6 +1290,7 @@ main{position:fixed;inset:0;height:100%;height:100svh;overflow:hidden}
     if (sockMoves) poseSock(clock);
     poseHammer();
     if (moving || lifting || dirty || (sockMoves && (idle++ & 1) === 0)) { render(); dirty = false; }
+    dustKick();
     if (moving || lifting || sockMoves || tween) raf = requestAnimationFrame(frame); else last = 0;
   }
   function poseSock(t) {
@@ -1255,6 +1302,7 @@ main{position:fixed;inset:0;height:100%;height:100svh;overflow:hidden}
     var vv = window.visualViewport; if (vv && vv.scale === 1) { W = Math.round(vv.width); H = Math.round(vv.height); }
     DPR = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    if (dustC) { dustC.width = canvas.width; dustC.height = canvas.height; dustLast = 0; }
     makePatterns();
     if (view === "threshold") setCam(thresholdPose());
     else if (view === "room" && !tween) { var r = roomPose(); cam.f = r.f; cam.cy = r.cy; }
