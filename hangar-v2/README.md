@@ -29,8 +29,9 @@ above. This room is silent, seen at a person's height, drawn in one ink, and hol
 only artwork is Cole's published drawing, and the only other work is the two live sites. Ben South,
 Gestalt and teenage.engineering were not consulted (no time, and their hosts are likely blocked here).
 
-**Recordings.** `recording/hangar-v2-desktop.webm` and `recording/hangar-v2-iphone13.webm`, made in
-headless Chromium: arrival, the table, the bench, the direct link.
+**Recordings.** `shots/hangar-v2-desktop-arrival-to-drawing.webm` and
+`shots/hangar-v2-iphone13-arrival-to-bench.webm`, made in headless Chromium under the edition's sandbox
+and CSP header.
 
 **Limitations and known defects.**
 - Never seen in WebKit or on a real iPhone. The phone frame rate is unmeasured; the hatching was the

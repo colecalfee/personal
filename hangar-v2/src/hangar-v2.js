@@ -995,7 +995,11 @@
     var cx = (r[0] + r[2]) / 2, cy = (r[1] + r[3]) / 2, w = Math.max(44, r[2] - r[0]), h = Math.max(44, r[3] - r[1]);
     r = [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2];
     if (r[2] < 0 || r[0] > W || r[3] < 0 || r[1] > H) return null;
-    return r;
+    // keep the frame (and its label) inside the screen
+    var m = 6, x0 = Math.max(m, r[0]), x1 = Math.min(W - m, r[2]), y0 = Math.max(m, r[1]), y1 = Math.min(H - m, r[3]);
+    if (x1 - x0 < 44) { if (x0 <= m) x1 = x0 + 44; else x0 = x1 - 44; }
+    if (y1 - y0 < 44) { if (y0 <= m) y1 = y0 + 44; else y0 = y1 - 44; }
+    return [x0, y0, x1, y1];
   }
   function placeOne(btn, r) {
     if (r) { btn.style.transform = "translate(" + r[0].toFixed(1) + "px," + r[1].toFixed(1) + "px)"; btn.style.width = (r[2] - r[0]).toFixed(1) + "px"; btn.style.height = (r[3] - r[1]).toFixed(1) + "px"; btn.classList.remove("off"); }
