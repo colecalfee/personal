@@ -19,6 +19,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets/collection-images": "collection-images" });
   eleventyConfig.addPassthroughCopy({ "src/assets/js": "js" });
   eleventyConfig.addPassthroughCopy({ "src/assets/share.jpg": "share.jpg" });
+  // Hangar V2 (C-0043): one self-contained page, built by hangar-v2/build.py, noindex and linked from nowhere.
+  eleventyConfig.addPassthroughCopy({ "hangar-v2/dist/index.html": "hangar/v2/index.html" });
   // Home-screen and app icons (apple-touch-icon, icon-192/512) and favicon.ico are kept
   // as finished files and copied to the site root as they are.
   eleventyConfig.addPassthroughCopy({ "src/assets/icons": "." });
