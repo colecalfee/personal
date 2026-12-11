@@ -4,7 +4,16 @@ title: Index
 summary: An evolving record of work by Cole Calfee — paintings, drawings, prints, photography, film, writing and design.
 permalink: /index/
 ---
-{%- set works = collections.works -%}
+{%- set commissioned = [] -%}
+{%- set personal = [] -%}
+{%- for work in collections.works -%}
+  {%- if work.page.fileSlug == 'paintings' or work.page.fileSlug == 'drawings' or work.page.fileSlug == 'writing' -%}
+    {%- set personal = (personal.push(work), personal) -%}
+  {%- else -%}
+    {%- set commissioned = (commissioned.push(work), commissioned) -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- set works = commissioned.concat(personal) -%}
 <main id="main" class="col idx">
 <h1>Index</h1>
 <ol class="list">
