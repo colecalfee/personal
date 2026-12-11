@@ -15,3 +15,30 @@ Eleventy build and colecalfee.com are untouched and the branch preview does not 
   2. The bench: walk up, find Freeman General Contracting (freemangc.com) and Tangerine (ex-tangerina.com).
 - "Go to the work", always there, bottom right: a plain list of the same work, no room.
 - All outbound links open in a new tab (target=_blank rel=noopener).
+
+## For the review
+
+**The idea.** A threshold you choose to cross, then a room somebody has just stepped out of. You don't tour
+a showroom. You arrive at eye level in a drawn hangar where the work is still on the table: the pencil is
+down mid-line and the lamps are still on. The two things you can do are the two things you would do there:
+lean over the drawing, or look at what's on the bench.
+
+**How it differs from the references.** Roy Blair's site gives the principle of one deliberate click that
+leads into a living world. His world is an isometric diagram full of figures, icons and sound, seen from
+above. This room is silent, seen at a person's height, drawn in one ink, and holds nothing invented: the
+only artwork is Cole's published drawing, and the only other work is the two live sites. Ben South,
+Gestalt and teenage.engineering were not consulted (no time, and their hosts are likely blocked here).
+
+**Recordings.** `recording/hangar-v2-desktop.webm` and `recording/hangar-v2-iphone13.webm`, made in
+headless Chromium: arrival, the table, the bench, the direct link.
+
+**Limitations and known defects.**
+- Never seen in WebKit or on a real iPhone. The phone frame rate is unmeasured; the hatching was the
+  costly part in Revision 002.
+- Tangerine has no published work to show, so the bench offers a link and a stencilled crate.
+- The pegboard and the hangar section pinned above the bench come from Revision 002; they are not Cole's work.
+- The desktop room view now stands closer in, so the near covered car no longer cuts the frame.
+
+**What next.** Look at it on a real iPhone first. Then let the table hold more than one drawing, as a
+stack you leaf through from the published Drawings page. Give Tangerine real published work before it
+gets an object of its own.
