@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { prune, report, ogUsed, CRISP_WIDTH } from "./lib/images.js";
-import { renderMedia, picture, esc } from "./lib/media.js";
+import { renderMedia, renderGallery, picture, esc } from "./lib/media.js";
 
 const SHOW_DRAFTS = process.env.DRAFTS === "1";
 const OUTPUT = "site";
@@ -53,6 +53,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("pad", n => String(n).padStart(3, "0"));
   eleventyConfig.addFilter("lower", s => String(s).toLowerCase());
   eleventyConfig.addFilter("hasPage", w => Boolean(w.data.media?.length));
+
+  eleventyConfig.addAsyncShortcode("gallery", function (media, title) {
+    return renderGallery({ dir: path.dirname(this.page.inputPath), slug: this.page.fileSlug, first: { done: false } }, media, title);
+  });
 
   // {% media %} renders the current work's media list.
   eleventyConfig.addAsyncShortcode("media", async function (media) {

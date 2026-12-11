@@ -1,5 +1,7 @@
 ---
 title: "Drawings"
+layout: gallery.njk
+artGallery: true
 year: "Ongoing"
 disciplines: ["Illustration"]
 role: "Independent work"

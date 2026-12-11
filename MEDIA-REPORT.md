@@ -25,6 +25,11 @@ Images narrower than 1170px can look soft at full width on a 3× phone screen. L
 | kashus-culpepper | live.jpg | 1024 × 819px; re-export at 1170px wide or more |
 | kashus-culpepper | portrait-01.jpg | 683 × 1024px; re-export at 1170px wide or more |
 | kashus-culpepper | portrait-02.jpg | 1024 × 683px; re-export at 1170px wide or more |
+| paintings | detail/flowers-in-a-jug.jpg | 651 × 656px; re-export at 1170px wide or more |
+| paintings | detail/harvest-1.jpg | 561 × 561px; re-export at 1170px wide or more |
+| paintings | detail/peace-of-wild-things.jpg | 594 × 594px; re-export at 1170px wide or more |
+| paintings | detail/porter-study.jpg | 727 × 932px; re-export at 1170px wide or more |
+| paintings | detail/target.jpg | 616 × 616px; re-export at 1170px wide or more |
 | paintings | harvest-1.jpg | 1152 × 1440px; re-export at 1170px wide or more |
 | pbr | backstage.webp | 750 × 938px; re-export at 1170px wide or more |
 | pbr | chute.webp | 750 × 938px; re-export at 1170px wide or more |

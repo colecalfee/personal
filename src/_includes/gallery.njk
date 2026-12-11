@@ -1,0 +1,14 @@
+---
+layout: base.njk
+ogType: article
+---
+<main id="main" class="art-room">
+<header class="art-head">
+  <a href="/index/">Cole Calfee<span class="vh">, Work Index</span></a>
+  <nav aria-label="Art collections"><a href="/work/drawings/" {% if title == "Drawings" %}aria-current="page"{% endif %}>Drawings</a><a href="/work/paintings/" {% if title == "Paintings" %}aria-current="page"{% endif %}>Paintings</a></nav>
+</header>
+<h1 class="vh">{{ title }}</h1>
+{% gallery media, title %}
+<footer class="art-foot"><a href="/index/">Index</a><a href="/prints/">Prints</a></footer>
+</main>
+<script defer src="/js/art-room.js"></script>
