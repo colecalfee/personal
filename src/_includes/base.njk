@@ -29,7 +29,7 @@
 <link rel="preload" href="/fonts/geist-mono-v6.woff2" as="font" type="font/woff2" crossorigin>
 {% include "icons.njk" %}
 <style>{{ "src/assets/site.css" | inlineCss | safe }}</style>
-{% if artGallery %}<style>{{ "src/assets/art-room.css" | inlineCss | safe }}</style>{% endif %}{% include "colorway-head.njk" %}
+{% if artGallery %}<style>{{ "src/assets/art-room.css" | inlineCss | safe }}</style>{% endif %}{% if artGallery and title == "Drawings" %}<style>{{ "src/assets/drawing-wall.css" | inlineCss | safe }}</style>{% endif %}{% include "colorway-head.njk" %}
 </head>
 <body>
 {{ content | safe }}
