@@ -55,11 +55,11 @@ const scroll = p => p.evaluate(() => [document.scrollingElement.scrollHeight > i
     const t = await page(b, { viewport: { width: 1440, height: 900 } }, 'kb' + key); const p = t.p;
     await p.waitForTimeout(400); await p.keyboard.press(key); await waitView(p, 'room');
     const f1 = await p.evaluate(() => document.activeElement.id);
-    await p.keyboard.press('Enter'); await waitView(p, 'table');
+    await p.keyboard.press('Enter'); await waitView(p, 'table'); await p.waitForTimeout(800);
     const f2 = await p.evaluate(() => document.activeElement.textContent.trim());
     await p.keyboard.press('Escape'); await waitView(p, 'room');
     await p.keyboard.press('Tab'); const f3 = await p.evaluate(() => document.activeElement.id);
-    await p.keyboard.press('Enter'); await waitView(p, 'bench');
+    await p.keyboard.press('Enter'); await waitView(p, 'bench'); await p.waitForTimeout(800);
     const f4 = await p.evaluate(() => document.activeElement.textContent.trim());
     R.push(['kb ' + key, 'focus after enter', f1, 'at table', f2, 'tab', f3, 'at bench', f4, 'errors', JSON.stringify(t.errs)]);
     await t.c.close();

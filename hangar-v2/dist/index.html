@@ -532,7 +532,8 @@ main{position:fixed;inset:0;height:100%;height:100svh;overflow:hidden}
     line(o, [[lampX - 0.06, lampY + 0.12, lampZ], [lampX + 0.06, lampY + 0.12, lampZ], [lampX + 0.22, lampY - 0.06, lampZ], [lampX - 0.22, lampY - 0.06, lampZ]], 1, { close: true });
     line(o, ring(lampX, lampY - 0.06, lampZ, 0.22, "y", 16), 1);
     o.c = [lampX, lampY, lampZ];
-    o = O("glow", 1.7); o.glow = [lampX, 1.25, 19.95]; o.c = [lampX, 1.25, 19.9];
+    o = O("pool", 1.6); o.glow = [lampX, 0.02, 18.9]; o.glowR = 2.6; o.c = o.glow.slice();
+    o = O("glow", 1.7); o.glow = [lampX, 1.25, 19.95]; o.glowR = 3.3; o.c = [lampX, 1.25, 19.9];
 
     // -- Hangar V2: the drafting table, left of the bench, its top tilted towards whoever sits at it.
     // A sheet is taped to it with a pencil lying across it; a clamp lamp on its corner is still on;
@@ -551,14 +552,14 @@ main{position:fixed;inset:0;height:100%;height:100svh;overflow:hidden}
     var u0 = T.x0 + 0.22, u1 = T.x1 - 0.32, v0 = 0.12, v1 = 0.78;
     var sp = function (u, v) { var zz = T.z0 + v * (T.z1 - T.z0); return [lerp(u0, u1, u), ty(zz) + 0.006, zz]; };
     var dsheet = plate(o, [sp(0, v0), sp(1, v0), sp(1, v1), sp(0, v1)], topN, 2, { ds: true });
-    var ds = function (pts, s) { line(o, pts.map(function (p) { var q = sp(p[0], v0 + p[1] * (v1 - v0)); q[1] += 0.002; return q; }), s == null ? 0 : s, { face: dsheet }); };
+    var ds = function (pts, s) { line(o, pts.map(function (p) { var q = sp(p[0], v0 + p[1] * (v1 - v0)); q[1] += 0.002; return q; }), s == null ? 1 : s, { face: dsheet }); };
     // three little figures and a rider, as on the sheet that opens
     [0.16, 0.3, 0.44].forEach(function (u) { ds([[u, 0.55], [u, 0.8]], 1); ds([[u - 0.04, 0.82], [u + 0.04, 0.82]], 1); ds([[u - 0.03, 0.55], [u, 0.66], [u + 0.03, 0.55]], 0); });
     ds([[0.6, 0.62], [0.68, 0.72], [0.82, 0.72], [0.88, 0.6]], 1); ds([[0.64, 0.6], [0.64, 0.5]], 0); ds([[0.84, 0.6], [0.84, 0.5]], 0); ds([[0.73, 0.72], [0.74, 0.86]], 1);
     ds([[0.1, 0.25], [0.5, 0.27]], 0); ds([[0.1, 0.18], [0.42, 0.19]], 0); ds([[0.1, 0.11], [0.46, 0.12]], 0);
     ds([[0.62, 0.15], [0.7, 0.35], [0.8, 0.18], [0.88, 0.32]], 0);
     [[0, 1], [1, 1]].forEach(function (c) { var q = sp(c[0], v1 + 0.01); line(o, [[q[0] - 0.03, q[1] + 0.003, q[2] - 0.02], [q[0] + 0.03, q[1] + 0.003, q[2] + 0.02]], 2); }); // tape
-    var pa = sp(0.55, 0.12), pb = sp(0.95, 0.35); pa[1] += 0.012; pb[1] += 0.012;
+    var pa = sp(0.45, 0.06), pb = sp(1.02, 0.4); pa[1] += 0.012; pb[1] += 0.012;
     line(o, [pa, pb], 3); // the pencil, put down mid-line
     o.c = [(u0 + u1) / 2, 1.0, (T.z0 + T.z1) / 2 - 0.1];
     // the clamp lamp on the board's back corner, left on
@@ -568,7 +569,8 @@ main{position:fixed;inset:0;height:100%;height:100svh;overflow:hidden}
     line(o, ring(lh[0], lh[1] - 0.05, lh[2], 0.1, "y", 12), 1);
     line(o, [[lh[0] - 0.04, lh[1] + 0.03, lh[2]], [lh[0] + 0.04, lh[1] + 0.03, lh[2]], [lh[0] + 0.1, lh[1] - 0.05, lh[2]], [lh[0] - 0.1, lh[1] - 0.05, lh[2]]], 1, { close: true });
     o.c = le.slice();
-    o = O("glow2", 1.7); o.glow = [lh[0], ty(lh[2]) + 0.05, lh[2]]; o.glowR = 1.1; o.c = o.glow.slice();
+    o = O("pool2", 1.6); o.glow = [(T.x0 + T.x1) / 2, 0.02, T.z0 - 0.4]; o.glowR = 1.6; o.c = o.glow.slice();
+    o = O("glow2", 1.7); o.glow = [lh[0], ty(lh[2]) + 0.05, lh[2]]; o.glowR = 1.9; o.c = o.glow.slice();
     // the stool, pushed back and left at an angle
     o = O("stool", 3, 0.2); o.ls = 1; o.shade = "side";
     cyl(o, T.x0 + 0.55, 0.66, T.z0 - 0.75, 0.19, 0.05, "y", 14);
@@ -577,9 +579,9 @@ main{position:fixed;inset:0;height:100%;height:100svh;overflow:hidden}
     o.c = [T.x0 + 0.55, 0.3, T.z0 - 0.75];
     // a mug on the bench, by the vise
     o = O("mug", 3, 1); o.shade = "side";
-    cyl(o, 2.05, BENCH.top, 19.32, 0.045, 0.1, "y", 10);
-    line(o, ring(2.05, BENCH.top + 0.1, 19.32, 0.03, "y", 8), 0);
-    line(o, [[2.0, BENCH.top + 0.08, 19.32], [1.96, BENCH.top + 0.07, 19.32], [1.96, BENCH.top + 0.03, 19.32], [2.0, BENCH.top + 0.025, 19.32]], 1);
+    cyl(o, 2.05, BENCH.top, 19.32, 0.06, 0.12, "y", 10);
+    line(o, ring(2.05, BENCH.top + 0.12, 19.32, 0.04, "y", 8), 0);
+    line(o, [[1.99, BENCH.top + 0.1, 19.32], [1.94, BENCH.top + 0.09, 19.32], [1.94, BENCH.top + 0.04, 19.32], [1.99, BENCH.top + 0.03, 19.32]], 1);
     o.c = [2.05, 1, 19.32];
     // on the bench: Freeman's eagle-stamped folder and a crate stencilled TANGERINE
     o = O("bench-work", 3, 1.1); o.ls = 1;
@@ -854,7 +856,7 @@ main{position:fixed;inset:0;height:100%;height:100svh;overflow:hidden}
     var p = toScreen(g[0], g[1], g[2]); if (p[2] <= 0.2) return;
     var r = cam.f * (rr || 2.4) / p[2];
     var gr = ctx.createRadialGradient(p[0], p[1], r * 0.05, p[0], p[1], r);
-    gr.addColorStop(0, "rgba(248,248,246,1)"); gr.addColorStop(0.45, "rgba(248,248,246,0.8)"); gr.addColorStop(1, "rgba(248,248,246,0)");
+    gr.addColorStop(0, "rgba(248,248,246,1)"); gr.addColorStop(0.55, "rgba(248,248,246,0.92)"); gr.addColorStop(1, "rgba(248,248,246,0)");
     ctx.globalAlpha = 1; ctx.fillStyle = gr; ctx.beginPath(); ctx.ellipse(p[0], p[1], r, r * 0.8, 0, 0, Math.PI * 2); ctx.fill();
   }
 
@@ -994,8 +996,8 @@ main{position:fixed;inset:0;height:100%;height:100svh;overflow:hidden}
   function roomPose() {
     var portrait = H > W * 1.1;
     // the phone stands further in, closer to the table and bench, with the bay's light underfoot
-    if (portrait) return { x: -0.2, y: 1.6, z: 8.2, yaw: 0.07, pitch: -0.1, f: fRoom(), cy: 0.42 };
-    return { x: 0.8, y: 1.6, z: 2.1, yaw: -0.03, pitch: -0.07, f: fRoom(), cy: 0.47 };
+    if (portrait) return { x: -2.7, y: 1.6, z: 14.0, yaw: 0.5, pitch: -0.16, f: fRoom(), cy: 0.52 };
+    return { x: 0.5, y: 1.6, z: 5.2, yaw: -0.04, pitch: -0.07, f: fRoom(), cy: 0.47 };
   }
   function benchPose() {
     var f = fRoom(), portrait = H > W * 1.1, span = portrait ? 2.2 : 4.4;
