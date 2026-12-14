@@ -63,6 +63,16 @@ a:focus-visible span{outline:1px solid currentColor;outline-offset:5px}
 .birth-year{font:inherit;text-transform:none;opacity:.65;white-space:nowrap}
 </style>
 {% include "colorway-head.njk" %}
+<style>
+/* Light: transient finish only; the existing theme owns the page colors. */
+.sig-light-wash{position:fixed;inset:0;z-index:2;pointer-events:none}
+.cwt .sig-light-icon{position:absolute;left:14px;top:14px;pointer-events:none}
+.cwt.sig-light-turning>.d,.cwt.sig-light-turning>.l{visibility:hidden}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){
+  .sig-light-wash,.cwt .sig-light-icon{display:none!important}
+  .cwt.sig-light-turning>.d,.cwt.sig-light-turning>.l{visibility:visible}
+}
+</style>
 </head>
 <body>
 <header>
@@ -70,5 +80,46 @@ a:focus-visible span{outline:1px solid currentColor;outline-offset:5px}
 <nav aria-label="Primary"><a href="/index/"><span>Index</span></a><a href="/info/"><span>About</span></a></nav>
 </header>
 {% include "colorway-toggle.njk" %}
+<script>
+(() => {
+  const root = document.documentElement, button = document.querySelector('.cwt');
+  if (!button) return;
+  const quiet = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
+  const dark = () => root.dataset.colorway === 'earth';
+  const reflect = () => button.setAttribute('aria-pressed', String(dark()));
+  let nodes = [], finish;
+  const clear = () => {
+    clearTimeout(finish);
+    nodes.forEach(node => node.remove());
+    nodes = [];
+    button.classList.remove('sig-light-turning');
+  };
+  reflect();
+  new MutationObserver(reflect).observe(root, {attributes:true, attributeFilter:['data-colorway']});
+  quiet.addEventListener?.('change', clear);
+  addEventListener('pagehide', clear);
+  button.addEventListener('click', () => {
+    clear();
+    if (quiet.matches || typeof button.animate !== 'function') return;
+    const incoming = button.querySelector(dark() ? '.l svg' : '.d svg').cloneNode(true);
+    const outgoing = button.querySelector(dark() ? '.d svg' : '.l svg').cloneNode(true);
+    const wash = document.createElement('span');
+    wash.className = 'sig-light-wash';
+    wash.setAttribute('aria-hidden','true');
+    wash.style.background = dark() ? '#24190f' : '#fff';
+    document.body.append(wash);
+    for (const icon of [outgoing, incoming]) {
+      icon.classList.add('sig-light-icon');
+      button.append(icon);
+    }
+    nodes = [wash, outgoing, incoming];
+    button.classList.add('sig-light-turning');
+    wash.animate([{opacity:.085},{opacity:0}], {duration:290,easing:'cubic-bezier(.18,.76,.27,1)'});
+    outgoing.animate([{transform:'rotate(0) scale(1)',opacity:1},{transform:'rotate(40deg) scale(.46)',opacity:0}], {duration:155,easing:'cubic-bezier(.52,.07,.8,.36)',fill:'both'});
+    incoming.animate([{transform:'rotate(-34deg) scale(.49)',opacity:0},{transform:'rotate(0) scale(1)',opacity:1}], {duration:200,delay:52,easing:'cubic-bezier(.17,.73,.24,1)',fill:'both'});
+    finish = setTimeout(clear,295);
+  });
+})();
+</script>
 </body>
 </html>
