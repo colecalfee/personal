@@ -84,10 +84,20 @@ a:focus-visible span{outline:1px solid currentColor;outline-offset:5px}
   .cwt.sig-light-turning>.d,.cwt.sig-light-turning>.l{visibility:visible}
 }
 </style>
+<style>
+h1{position:relative}
+.writing .sig-title{opacity:0}
+.written-ink,.written-caret{pointer-events:none;position:absolute;user-select:none}
+.written-ink{inset:0;clip-path:inset(-3px var(--veil,100%) -3px 0)}
+.written-caret{height:.9em;width:1px;left:calc(var(--at,0%) + .0833em);top:.18em;background:currentColor;opacity:.72}
+.written-caret.fade{transition:opacity 180ms linear;opacity:0}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){.writing .sig-title{opacity:1}.written-ink,.written-caret{display:none!important}}
+</style>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce), (forced-colors: active)").matches){document.documentElement.classList.add("writing");setTimeout(()=>document.documentElement.classList.remove("writing"),1800)}</script>
 </head>
 <body>
 <header>
-<h1>Cole Calfee</h1>
+<h1><span class="sig-title">Cole Calfee</span></h1>
 <nav aria-label="Primary"><a href="/index/"><span>Index</span></a><a href="/info/"><span>About</span></a></nav>
 </header>
 <button type="button" class="cwt pixel-theme" aria-label="Toggle colorway"><span class="d"><svg viewBox="0 0 15 15" width="16" height="16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 0h1v1h-1zM7 1h1v1h-1zM2 2h1v1h-1zM12 2h1v1h-1zM3 3h1v1h-1zM11 3h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM3 11h1v1h-1zM11 11h1v1h-1zM2 12h1v1h-1zM12 12h1v1h-1zM7 13h1v1h-1zM7 14h1v1h-1z"/></svg></span><span class="l"><svg viewBox="0 0 15 15" width="16" height="16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 1h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1z"/></svg></span></button>
@@ -148,6 +158,31 @@ a:focus-visible span{outline:1px solid currentColor;outline-offset:5px}
     incoming.animate([{transform:'rotate(-34deg) scale(.49)',opacity:0},{transform:'rotate(0) scale(1)',opacity:1}], {duration:200,delay:52,easing:'cubic-bezier(.17,.73,.24,1)',fill:'both'});
     finish = setTimeout(clear,295);
   });
+})();
+</script>
+<script>
+(() => {
+  const root=document.documentElement, heading=document.querySelector('h1'), original=heading.querySelector('.sig-title');
+  const quiet=matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
+  if(!root.classList.contains('writing')||quiet.matches)return;
+  const ink=document.createElement('span'), caret=document.createElement('span');
+  ink.className='written-ink';caret.className='written-caret';
+  for(const el of [ink,caret])el.setAttribute('aria-hidden','true');
+  ink.textContent=original.textContent;
+  const timers=[], stop=()=>{timers.forEach(clearTimeout);root.classList.remove('writing');ink.remove();caret.remove();};
+  const after=(ms,fn)=>timers.push(setTimeout(fn,ms));
+  const rhythm=[58,155,221,312,532,566,664,751,862,926,1003];
+  heading.append(ink,caret);
+  rhythm.forEach((ms,i)=>after(ms,()=>{
+    if(quiet.matches||!root.classList.contains('writing'))return stop();
+    const progress=(i+1)*100/rhythm.length;
+    ink.style.setProperty('--veil',(100-progress)+'%');
+    caret.style.setProperty('--at',progress+'%');
+  }));
+  after(1180,()=>caret.classList.add('fade'));
+  after(1360,stop);
+  quiet.addEventListener?.('change',stop,{once:true});
+  addEventListener('pagehide',stop,{once:true});
 })();
 </script>
 </body>
