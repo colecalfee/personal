@@ -77,10 +77,6 @@ jobs:
         env:
           BASE_URL: http://127.0.0.1:4173
         run: node tests/colorway.e2e.cjs
-      - name: Print catalogue (Shopify replaced by a fixture)
-        env:
-          BASE_URL: http://127.0.0.1:4173
-        run: node tests/prints.e2e.cjs
       - name: Save screenshots
         if: always()
         uses: actions/upload-artifact@v4

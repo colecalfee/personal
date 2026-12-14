@@ -34,7 +34,7 @@ const OTHER = [
 const ONE_SCREEN = ["/index/", "/404.html"];
 
 function pages() {
-  const list = ["/index/", "/prints/", "/prints/dooley/", "/prints/the-rope/", "/prints/sketchbook-3/", "/404.html"];
+  const list = ["/index/", "/404.html"];
   for (const slug of fs.readdirSync("site/work")) list.push(`/work/${slug}/`);
   return list;
 }

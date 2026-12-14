@@ -1,20 +1,10 @@
 # Old URLs. Static rules first, then splats; within splats, specific before general.
 # Old /index/#name links are forwarded by a script on the index (a fragment never reaches the server).
 
-# The print catalogue lives at /prints/. Its earlier homes (/available/ for the
-# originals, /collection-001/ for the editions) and older shop paths lead there.
 # The portfolio index lives at /index/. Legacy portfolio paths lead there, with or
 # without a trailing slash. /index is listed because Cloudflare Pages would otherwise
 # treat it as /index.html and send it to the landing page at /.
 /index                        /index/                            301
-/prints                       /prints/                           301
-/available                    /prints/                           301
-/available/                   /prints/                           301
-/collection-001               /prints/                           301
-/collection-001/              /prints/                           301
-/paintings                    /prints/                           301
-/paintings/                   /prints/                           301
-/shop                         /prints/                           301
 /projects/the-cowboyer        /work/the-cowboyer/                301
 /projects/kashus-culpepper    /work/kashus-culpepper/            301
 /projects/scout-motors        /work/scout-motors/                301
@@ -26,10 +16,6 @@
 /work/                        /index/                            301
 /info                         /info/                             301
 
-/available/*                  /prints/                           301
-/collection-001/*             /prints/                           301
-/paintings/*                  /prints/                           301
-/shop/*                       /prints/                           301
 /projects/the-cowboyer/*      /work/the-cowboyer/                301
 /projects/kashus-culpepper/*  /work/kashus-culpepper/            301
 /projects/scout-motors/*      /work/scout-motors/                301

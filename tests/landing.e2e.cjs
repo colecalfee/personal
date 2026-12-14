@@ -45,7 +45,7 @@ function checkCss() {
   const nav = html.match(/<nav aria-label="Primary">([\s\S]*?)<\/nav>/)?.[1] || "";
   const links = [...nav.matchAll(/<a href="([^"]+)"><span>([^<]+)<\/span><\/a>/g)].map(m => [m[1], m[2]]);
   if (JSON.stringify(links) !== JSON.stringify([["/index/", "Index"], ["/info/", "About"]])) fail("Navigation", "expected only Index and About");
-  if (!/<\/nav><a class="sale" href="\/prints\/"><span>Prints<\/span><\/a>/.test(html)) fail("Navigation", "Prints must sit below the primary navigation");
+  if (html.includes('href="/prints/')) fail("Navigation", "Prints must not be linked");
   const info = fs.readFileSync("site/info/index.html", "utf8");
   if (!info.includes('class="bio"') || !info.includes("I lead brand, marketing and business development") || !info.includes("I like art, good design and good places.") || !info.includes("https://colecalfee.substack.com/") || !info.includes("https://www.instagram.com/colecalfee/")) fail("About", "bio and both social links must be present");
   if (/<form\b/.test(info) || !info.includes("mailto:")) fail("About", "use a simple email link, not a contact form");

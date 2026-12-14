@@ -33,23 +33,6 @@ Images narrower than 1170px can look soft at full width on a 3× phone screen. L
 | paintings | harvest-1.jpg | 1152 × 1440px; re-export at 1170px wide or more |
 | pbr | backstage.webp | 750 × 938px; re-export at 1170px wide or more |
 | pbr | chute.webp | 750 × 938px; re-export at 1170px wide or more |
-| prints | src/assets/collection-images/corbets.jpg | 960 × 1200px; re-export at 1170px wide or more |
-| prints | src/assets/collection-images/sent.jpg | 818 × 1024px; re-export at 1170px wide or more |
-| prints | src/prints/art/branding-bevo.jpg | 958 × 1258px; re-export at 1170px wide or more |
-| prints | src/prints/art/new-riders.jpg | 980 × 1198px; re-export at 1170px wide or more |
-| prints | src/prints/art/oppenheimers-neighbor.jpg | 475 × 607px; re-export at 1170px wide or more |
-| prints | src/work/drawings/bison-study.png | 661 × 661px; re-export at 1170px wide or more |
-| prints | src/work/drawings/broadcast-portrait.png | 663 × 663px; re-export at 1170px wide or more |
-| prints | src/work/drawings/dog-studies.png | 670 × 670px; re-export at 1170px wide or more |
-| prints | src/work/drawings/lakeside-club.png | 663 × 663px; re-export at 1170px wide or more |
-| prints | src/work/drawings/lewis-grizzard.png | 663 × 663px; re-export at 1170px wide or more |
-| prints | src/work/drawings/portrait-study.png | 661 × 661px; re-export at 1170px wide or more |
-| prints | src/work/drawings/sketchbook-3.png | 669 × 669px; re-export at 1170px wide or more |
-| prints | src/work/drawings/sketchbook-4.png | 669 × 669px; re-export at 1170px wide or more |
-| prints | src/work/drawings/sketchbook-5.png | 671 × 671px; re-export at 1170px wide or more |
-| prints | src/work/drawings/western-sketchbook-1.png | 670 × 670px; re-export at 1170px wide or more |
-| prints | src/work/drawings/western-sketchbook-2.png | 670 × 670px; re-export at 1170px wide or more |
-| prints | src/work/the-cowboyer/cover-01.webp | 1120 × 1400px; re-export at 1170px wide or more |
 | ramsey-hill-contracting | arrowhead.png | raster logo (994px); supply an SVG |
 | ramsey-hill-contracting | monogram.png | raster logo (835px); supply an SVG |
 | ronnie-hodges-performance-horses | ronnie-hodges-01.webp | 750 × 749px; re-export at 1170px wide or more |

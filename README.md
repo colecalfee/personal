@@ -16,8 +16,6 @@ to `site/`, which is what Cloudflare Pages publishes.
 | `/` | `src/landing.njk`: the landing page, one stationary viewport (see Permanent requirements) |
 | `/index/` | `src/index.njk`: the index, an evolving record of every work, newest first after the ongoing practice |
 | `/work/<name>/` | `src/work/<name>/index.md`, one per work |
-| `/prints/` | `src/prints/index.njk`: the print catalogue: editions, originals and the archive, from `src/_data/prints.js` |
-| `/prints/<name>/` | `src/prints/work.njk`: one work in the catalogue, with Buy, Add to bag or Inquire |
 | `/info/` | `src/info/index.njk`: About: short biography, Substack, Instagram and email link, styled inline like `/` |
 | `/404.html`, `/sitemap.xml`, `/robots.txt` | `src/` |
 
@@ -40,7 +38,7 @@ Safari, Chrome and mobile browsers, the home page must:
 - stay accessible when zoomed: if enlarged text no longer fits, the page scrolls and
   nothing is cut off.
 
-The homepage has exactly two primary links, INDEX and ABOUT, with the orange PRINTS link below. Writing and Instagram live on ABOUT, not on the homepage.
+The homepage has exactly two primary links, INDEX and ABOUT, with no Prints link. Writing and Instagram live on ABOUT, not on the homepage.
 
 How the current page meets it (`src/landing.njk`):
 
@@ -63,7 +61,7 @@ scrolling portfolio.
 
 - **A centred column** (`/info/`, `/index/`, `/404.html`): a heading, the content, and a
   closing row of links, centred in the viewport. On a laptop or desktop the Index is one screen.
-- **Text beside media** (`/work/<name>/`, `/prints/<name>/`): on a large screen the text sits
+- **Text beside media** (`/work/<name>/`): on a large screen the text sits
   still in the left third while the media passes on the right, each item centred in a
   viewport of its own. On a phone the text comes first and the media follows.
 - **Every image is seen whole**: none is ever taller or wider than the viewport.
@@ -72,7 +70,9 @@ scrolling portfolio.
 
 `tests/screens.e2e.cjs` enforces this at 11 desktop, tablet, phone and zoomed sizes.
 
-## Prints
+## Prints (offline)
+
+The print catalogue and its release tests are held in a private archive while the section is off production. Historical details below describe the archived build.
 
 `/prints/` is a permanent catalogue, not a shop: every work Cole has released, holds
 or keeps in the archive, in one consistent grid. Each work sits in the same square,
