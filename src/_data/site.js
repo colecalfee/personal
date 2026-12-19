@@ -6,6 +6,10 @@ export default {
   email: "colecalfee@gmail.com",
   instagram: { handle: "@colecalfee", url: "https://www.instagram.com/colecalfee/" },
   location: "Nashville, Tennessee / North Georgia",
+  // The line under the name on the homepage.
+  place: "Cartersville, Georgia",
+  // Journal on the homepage: the writing, on Substack (also linked from About).
+  journal: "https://colecalfee.substack.com/",
   // The order of the discipline filter on the index.
   disciplines: ["Painting", "Illustration", "Photography", "Film", "Writing", "Direction", "Identity", "Web", "Editorial", "Music"],
   // The two colourways. "paper" is the default; a visitor's choice is kept in
