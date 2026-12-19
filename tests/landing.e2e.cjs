@@ -16,6 +16,7 @@ const { chromium, devices } = require("playwright");
 const fs = require("node:fs");
 
 const BASE = (process.env.BASE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
+const HOME = process.env.HOME_PATH || "/";
 const failures = [];
 const fail = (where, msg) => failures.push(`${where}: ${msg}`);
 
@@ -44,10 +45,10 @@ function checkCss() {
   const html = fs.readFileSync("site/index.html", "utf8");
   const nav = html.match(/<nav aria-label="Primary">([\s\S]*?)<\/nav>/)?.[1] || "";
   const links = [...nav.matchAll(/<a href="([^"]+)"><span>([^<]+)<\/span><\/a>/g)].map(m => [m[1], m[2]]);
-  if (JSON.stringify(links) !== JSON.stringify([["/index/", "Index"], ["/info/", "About"]])) fail("Navigation", "expected only Index and About");
+  if (JSON.stringify(links) !== JSON.stringify([["/index/", "Index"], ["/info/", "About"], ["https://colecalfee.substack.com/", "Journal"]])) fail("Navigation", "expected only Index, About and Journal");
   if (html.includes('href="/prints/')) fail("Navigation", "Prints must not be linked");
   const info = fs.readFileSync("site/info/index.html", "utf8");
-  if (!info.includes('class="bio"') || !info.includes("I lead brand, marketing and business development") || !info.includes("I like art, good design and good places.") || !info.includes("https://colecalfee.substack.com/") || !info.includes("https://www.instagram.com/colecalfee/")) fail("About", "bio and both social links must be present");
+  if (!info.includes('class="bio"') || !info.includes("I lead brand, marketing and business development") || !info.includes("I have a particular affection for photography, typography, architecture and the American South.") || !info.includes("https://colecalfee.substack.com/") || !info.includes("https://www.instagram.com/colecalfee/")) fail("About", "bio and both social links must be present");
   if (/<form\b/.test(info) || !info.includes("mailto:")) fail("About", "use a simple email link, not a contact form");
   const css = (html.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || "";
   const rule = sel => (css.match(new RegExp(`(?:^|\\})\\s*${sel}\\s*\\{([^}]*)\\}`, "m")) || [])[1] || "";
@@ -75,7 +76,7 @@ function checkCss() {
         window.__first = [r.x + r.width / 2, r.y, r.height];
       });
     });
-    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.goto(BASE + HOME, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(300);
 
@@ -115,7 +116,7 @@ function checkCss() {
   //    and nothing is cut off above or beside it.
   {
     const page = await browser.newPage({ viewport: { width: 320, height: 70 } });
-    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.goto(BASE + HOME, { waitUntil: "networkidle" });
     const r = await page.evaluate(() => {
       const top = document.querySelector("h1").getBoundingClientRect().top + scrollY;
       const bottom = document.querySelector("nav").getBoundingClientRect().bottom + scrollY;

@@ -42,6 +42,8 @@ html,body{margin:0;background:var(--paper);color:var(--ink)}
 body{min-height:100%;min-height:100svh;display:flex;overscroll-behavior:none;font:12px/1.4 GeistMono,GeistMonoFallback,GeistMonoFallbackWin,GeistMonoFallbackLinux,Menlo,Consolas,monospace;-webkit-font-smoothing:antialiased}
 header{margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center}
 h1{font:inherit;margin:0;font-weight:400;text-transform:uppercase;white-space:nowrap}
+.id{display:flex;flex-direction:column;align-items:center;gap:4px}
+.place{margin:0;opacity:.65;white-space:nowrap}
 nav{display:flex;flex-wrap:wrap;justify-content:center;gap:28px}
 a{color:inherit;text-decoration:none;text-transform:uppercase}
 /* Each link is at least a 44px tap target without moving anything: padding grows its
@@ -89,7 +91,7 @@ h1{position:relative}
 .writing .sig-title{opacity:0}
 .written-ink,.written-caret{pointer-events:none;position:absolute;user-select:none}
 .written-ink{inset:0;clip-path:inset(-3px var(--veil,100%) -3px 0)}
-.written-caret{height:.9em;width:1px;left:calc(var(--at,0%) + .0833em);top:.18em;background:currentColor;opacity:.72}
+.written-caret{height:.9em;width:100%;left:.0833em;transform:translateX(var(--at,0%));top:.18em;background:linear-gradient(currentColor,currentColor) left/1px 100% no-repeat;opacity:.72}
 .written-caret.fade{transition:opacity 180ms linear;opacity:0}
 @media(prefers-reduced-motion:reduce),(forced-colors:active){.writing .sig-title{opacity:1}.written-ink,.written-caret{display:none!important}}
 </style>
@@ -97,8 +99,11 @@ h1{position:relative}
 </head>
 <body>
 <header>
+<div class="id">
 <h1><span class="sig-title">Cole Calfee</span></h1>
-<nav aria-label="Primary"><a href="/index/"><span>Index</span></a><a href="/info/"><span>About</span></a></nav>
+<p class="place">Cartersville, Georgia</p>
+</div>
+<nav aria-label="Primary"><a href="/index/"><span>Index</span></a><a href="/info/"><span>About</span></a><a href="https://colecalfee.substack.com/"><span>Journal</span></a></nav>
 </header>
 <button type="button" class="cwt pixel-theme" aria-label="Toggle colorway"><span class="d"><svg viewBox="0 0 15 15" width="16" height="16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 0h1v1h-1zM7 1h1v1h-1zM2 2h1v1h-1zM12 2h1v1h-1zM3 3h1v1h-1zM11 3h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM3 11h1v1h-1zM11 11h1v1h-1zM2 12h1v1h-1zM12 12h1v1h-1zM7 13h1v1h-1zM7 14h1v1h-1z"/></svg></span><span class="l"><svg viewBox="0 0 15 15" width="16" height="16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 1h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1z"/></svg></span></button>
 
@@ -187,3 +192,4 @@ h1{position:relative}
 </script>
 </body>
 </html>
+
