@@ -13,7 +13,8 @@ to `site/`, which is what Cloudflare Pages publishes.
 
 | URL | Source |
 | --- | --- |
-| `/` | `src/landing.njk`: the landing page, one stationary viewport (see Permanent requirements) |
+| `/` | `src/landing.njk`, which renders `src/_includes/home.njk`: the landing page, one stationary viewport (see Permanent requirements) |
+| `/studies/home-photograph/` | C-0077 review study only: the homepage with one photograph (`homePhotograph` in `src/_data/site.js`). Not in the sitemap, `noindex`. Remove it, or make it `/`, once Cole chooses. |
 | `/index/` | `src/index.njk`: the index, an evolving record of every work, newest first after the ongoing practice |
 | `/work/<name>/` | `src/work/<name>/index.md`, one per work |
 | `/info/` | `src/info/index.njk`: About: short biography, Substack, Instagram and email link, styled inline like `/` |
@@ -38,7 +39,7 @@ Safari, Chrome and mobile browsers, the home page must:
 - stay accessible when zoomed: if enlarged text no longer fits, the page scrolls and
   nothing is cut off.
 
-The homepage has exactly two primary links, INDEX and ABOUT, with no Prints link. Writing and Instagram live on ABOUT, not on the homepage.
+The homepage has exactly three primary links, INDEX, ABOUT and JOURNAL (the writing, on Substack), under the name and the line Cartersville, Georgia, with no Prints link. Instagram lives on ABOUT, not on the homepage. (Proposed by commission C-0077 on branch `claude/c-0077-homepage-about`; this replaces the two-link rule only if Cole approves the branch.)
 
 How the current page meets it (`src/landing.njk`):
 

@@ -80,6 +80,12 @@ export default function (eleventyConfig) {
     return picture(ctx, src, alt, sizes);
   });
 
+  // {% homePicture "src/path/file.jpg", "alt", "sizes" %}: the homepage photograph, by its
+  // path from the project root, loaded at once with high priority.
+  eleventyConfig.addAsyncShortcode("homePicture", async function (src, alt, sizes) {
+    return picture({ dir: ".", slug: "home", first: { done: false } }, src, alt, sizes);
+  });
+
   eleventyConfig.addFilter("inlineCss", file => fs.readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*\n\s*/g, "\n"));
   eleventyConfig.addFilter("esc", esc);
   eleventyConfig.addFilter("money", n => Number(n).toLocaleString("en-US"));
