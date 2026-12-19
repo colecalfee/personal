@@ -13,7 +13,7 @@ const SHOTS = process.env.SCREENSHOTS;
 const WIDTHS = [[375, 667], [390, 844], [430, 932], [768, 1024], [1440, 900]];
 
 function pages() {
-  const list = ["/", "/index/", "/info/", "/404.html", "/studies/home-photograph/"];
+  const list = ["/", "/index/", "/info/", "/404.html", "/review/home-photograph/"];
   for (const slug of fs.readdirSync("site/work")) list.push(`/work/${slug}/`);
   return list;
 }

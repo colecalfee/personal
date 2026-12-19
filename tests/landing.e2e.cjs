@@ -16,7 +16,7 @@ const { chromium, devices } = require("playwright");
 const fs = require("node:fs");
 
 const BASE = (process.env.BASE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
-// HOME_PATH holds a homepage study to the same requirements, e.g. /studies/home-photograph/.
+// HOME_PATH holds a homepage study to the same requirements, e.g. /review/home-photograph/.
 const HOME = process.env.HOME_PATH || "/";
 const failures = [];
 const fail = (where, msg) => failures.push(`${where}: ${msg}`);

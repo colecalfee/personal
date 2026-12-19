@@ -22,7 +22,7 @@ const SIZES = [
 ];
 
 function pages() {
-  const list = ["/", "/info/", "/index/", "/404.html", "/studies/home-photograph/"];
+  const list = ["/", "/info/", "/index/", "/404.html", "/review/home-photograph/"];
   for (const slug of fs.readdirSync("site/work")) list.push(`/work/${slug}/`);
   return list;
 }
