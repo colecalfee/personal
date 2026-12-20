@@ -7,7 +7,7 @@ export default {
   instagram: { handle: "@colecalfee", url: "https://www.instagram.com/colecalfee/" },
   location: "Nashville, Tennessee / North Georgia",
   // The line under the name on the homepage.
-  place: "Cartersville, Georgia",
+  place: "Georgia, USA",
   // Journal on the homepage: the writing, on Substack (also linked from About).
   journal: "https://colecalfee.substack.com/",
   // The order of the discipline filter on the index.

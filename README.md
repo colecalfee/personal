@@ -38,7 +38,7 @@ Safari, Chrome and mobile browsers, the home page must:
 - stay accessible when zoomed: if enlarged text no longer fits, the page scrolls and
   nothing is cut off.
 
-The homepage has exactly three primary links, INDEX, ABOUT and JOURNAL (the writing, on Substack), under the name and the line Cartersville, Georgia, with no Prints link. Instagram lives on ABOUT, not on the homepage.
+The homepage has exactly three primary links, INDEX, ABOUT and JOURNAL (the writing, on Substack), under the name and the line Georgia, USA, with no Prints link. Instagram lives on ABOUT, not on the homepage.
 
 How the current page meets it (`src/landing.njk`):
 
