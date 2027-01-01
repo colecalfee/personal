@@ -1,11 +1,14 @@
 (() => {
   const room = document.querySelector('.art-room');
+  if (!room) return;
   const plates = [...room.querySelectorAll('.art-plate')];
+  if (!plates.length) return;
   const controls = room.querySelector('.art-controls');
   const counter = room.querySelector('.art-count');
   const context = room.querySelector('.art-context');
   const ledger = room.querySelector('.art-index');
   const links = [...ledger.querySelectorAll('a')];
+  const feedback = room.querySelector('.art-feedback');
   let current = 0, studio = false;
   const byHash = () => Math.max(0, plates.findIndex(p => '#' + p.id === location.hash));
   function show(n, write) {
@@ -25,6 +28,27 @@
   }
   room.classList.add('art-enhanced');
   controls.hidden = false;
+  room.querySelectorAll('.art-copy').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const plate = button.closest('.art-plate');
+      const fallback = plate.querySelector('.art-share-fallback');
+      try {
+        await navigator.clipboard.writeText(button.dataset.url);
+        fallback.hidden = true;
+        button.textContent = 'Link copied';
+        feedback.textContent = 'Link copied. You can paste it into a message.';
+        setTimeout(() => { button.textContent = 'Copy link'; }, 2500);
+      } catch {
+        fallback.hidden = false;
+        const input = fallback.querySelector('input');
+        input.focus();
+        input.select();
+        input.setSelectionRange(0, input.value.length);
+        feedback.textContent = 'Select and copy the link shown below the artwork.';
+      }
+    });
+  });
   show(byHash(), false);
   controls.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => show(current + Number(button.dataset.step), true)));
   ledger.addEventListener('click', e => {
@@ -38,7 +62,7 @@
   context.addEventListener('click', () => { studio = !studio; show(current, false); });
   addEventListener('hashchange', () => show(byHash(), false));
   document.addEventListener('keydown', e => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.defaultPrevented || ledger.open || e.target.closest('input, textarea, select, [contenteditable]')) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.defaultPrevented || ledger.open || e.target.closest('input, textarea, select, [contenteditable], .art-actions')) return;
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     e.preventDefault();
     show(current + (e.key === 'ArrowLeft' ? -1 : 1), true);

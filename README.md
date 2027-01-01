@@ -101,6 +101,26 @@ available works, sold-out and unpublished listings, the filter, and the bag.
 
 ## Add a work
 
+### Painting inquiries and sharing
+
+The Paintings gallery shows each work's recorded availability beside its caption.
+An optional `availability` field accepts `sold`, `available`, or `reserved`; existing
+four-part captions also supply their recorded status. Missing or unrecognized status
+shows “Availability on request.” It must never be inferred from the photograph.
+
+“Inquire about this work” opens an email containing the title and permanent gallery
+fragment link. Sold works say “Ask about similar work.” These links use the public
+contact in `src/_data/site.js` and remain usable without JavaScript. “Copy link”
+copies that same canonical link, with a selectable field if clipboard access fails.
+This gallery does not take payments or change inventory.
+
+Add a verified painting to both `src/work/paintings/index.md` and the hanging order
+in `lib/media.js`. Use original photographs, confirmed facts, and the catalog standard;
+omit unknown details. Run `node tests/collectors.e2e.cjs` against the built site to
+check inquiries, statuses, direct links, keyboard behavior and clipboard fallback.
+
+### Work pages
+
 1. Make a folder in `src/work/`. Its name becomes the URL: `src/work/new-project/` → `/work/new-project/`.
 2. Put the images in it.
 3. Add `index.md`:

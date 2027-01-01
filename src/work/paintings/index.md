@@ -1,5 +1,6 @@
 ---
 title: "Paintings"
+summary: "Original paintings by Cole Calfee. Explore the work and inquire directly about available paintings."
 layout: gallery.njk
 artGallery: true
 year: "Ongoing"
@@ -9,9 +10,6 @@ client: "Independent"
 featured: false
 order: 1
 draft: false
-see:
-  label: "Available now"
-  href: "/available/"
 media:
   - type: "grid"
     items:
