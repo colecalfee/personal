@@ -20,6 +20,10 @@ const expected = new Map(source.map(item => [path.parse(item.src).name, item]));
       const page = await context.newPage();
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
+      // A returning visitor may still have the old unversioned script cached.
+      // New gallery controls must use a new URL instead of depending on a reload.
+      if (width === 320) await page.route(url => url.pathname === '/js/art-room.js' && !url.search,
+        route => route.fulfill({ contentType: 'application/javascript', body: '/* Older cached gallery script. */' }));
       await page.goto(BASE + GALLERY + '#purple-haze', { waitUntil: 'networkidle' });
       assert.equal(await page.locator('.art-plate:visible').getAttribute('id'), 'purple-haze');
       const records = await page.locator('.art-plate').evaluateAll(plates => plates.map(plate => ({

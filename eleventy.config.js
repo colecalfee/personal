@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { prune, report, ogUsed, CRISP_WIDTH } from "./lib/images.js";
 import { renderMedia, renderGallery, picture, esc } from "./lib/media.js";
 
@@ -53,6 +54,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("pad", n => String(n).padStart(3, "0"));
   eleventyConfig.addFilter("lower", s => String(s).toLowerCase());
   eleventyConfig.addFilter("hasPage", w => Boolean(w.data.media?.length));
+  // Changed script contents get a fresh URL for visitors with an older cached copy.
+  eleventyConfig.addFilter("assetVersion", file => createHash("sha256").update(fs.readFileSync(file)).digest("hex").slice(0, 12));
 
   eleventyConfig.addAsyncShortcode("gallery", function (media, title, site) {
     return renderGallery({ dir: path.dirname(this.page.inputPath), slug: this.page.fileSlug, first: { done: false } }, media, title, site);
