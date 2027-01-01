@@ -46,6 +46,18 @@ function contrast(a, b) {
 }
 const rgb = h => `rgb(${[1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(", ")})`;
 
+// Compare the settled composition. The approved handwriting and theme overlays
+// move briefly and then remove themselves; they are not persistent layout boxes.
+// Keep the exact geometry assertions, but do not sample mid-reveal or mid-toggle.
+async function settled(page) {
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForFunction(() =>
+    !document.documentElement.classList.contains('writing') &&
+    !document.querySelector('.written-ink, .written-caret, .sig-light-wash, .sig-light-icon, .cwt.sig-light-turning'),
+    null, { timeout: 5000 }
+  );
+}
+
 // Every element's box, and the page's scroll size.
 const layout = () => ({
   sw: document.documentElement.scrollWidth,
@@ -67,6 +79,7 @@ const layout = () => ({
       const ctx = await browser.newContext(opts);
       const page = await ctx.newPage();
       await page.goto(BASE + url, { waitUntil: "networkidle" });
+      await settled(page);
       const read = () => page.evaluate(() => ({
         bg: getComputedStyle(document.body).backgroundColor,
         fg: getComputedStyle(document.body).color,
@@ -97,6 +110,7 @@ const layout = () => ({
       if (s.theme !== cw.earth.bg) fail(where, `theme-color ${s.theme} after switching`);
       if (!/^LIGHT(,LIGHT)*$/.test(s.word)) fail(where, `the switch shows ${s.word} on brown, not LIGHT`);
       if (s.text && !/^LIGHT(,LIGHT)*$/.test(s.text)) fail(where, `the switch reads "${s.text}" on brown, not LIGHT`);
+      await settled(page);
       const after = await page.evaluate(layout);
       if (before.sw !== after.sw || before.sh !== after.sh) fail(where, "switching colourway changed the page size");
       const moved = before.boxes.filter((b, i) => b !== after.boxes[i]);
@@ -105,10 +119,12 @@ const layout = () => ({
       await page.reload({ waitUntil: "networkidle" });
       s = await read();
       if (s.attr !== "earth" || s.bg !== rgb(cw.earth.bg)) fail(where, "choice not remembered after reload");
+      await settled(page);
       // back to the default
       await toggle.click();
       s = await read();
       if (s.attr !== "paper" || s.bg !== rgb(cw.paper.bg) || s.theme !== cw.paper.bg) fail(where, "could not return to the default");
+      await settled(page);
       const back = await page.evaluate(layout);
       if (back.boxes.some((b, i) => b !== before.boxes[i])) fail(where, "switching back moved an element");
       await ctx.close();
