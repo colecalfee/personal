@@ -54,8 +54,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("lower", s => String(s).toLowerCase());
   eleventyConfig.addFilter("hasPage", w => Boolean(w.data.media?.length));
 
-  eleventyConfig.addAsyncShortcode("gallery", function (media, title) {
-    return renderGallery({ dir: path.dirname(this.page.inputPath), slug: this.page.fileSlug, first: { done: false } }, media, title);
+  eleventyConfig.addAsyncShortcode("gallery", function (media, title, site) {
+    return renderGallery({ dir: path.dirname(this.page.inputPath), slug: this.page.fileSlug, first: { done: false } }, media, title, site);
   });
 
   // {% media %} renders the current work's media list.

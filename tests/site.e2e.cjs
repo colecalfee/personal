@@ -39,8 +39,9 @@ function pages() {
       await page.waitForTimeout(300);
       const r = await page.evaluate(() => {
         const overflow = document.documentElement.scrollWidth - innerWidth;
-        // Images in a hidden paintings plate (src/_includes/plates.njk) load when the plate is shown; checked below.
-        const imgs = [...document.images].filter(i => !i.closest("[hidden]")).map(i => ({ src: i.currentSrc || i.src, ok: i.complete && i.naturalWidth > 0, alt: i.getAttribute("alt") }));
+        // Hidden plates and inactive Studio views load when shown. The collector
+        // test opens every painting in both views and checks the visible images.
+        const imgs = [...document.images].filter(i => i.getClientRects().length > 0).map(i => ({ src: i.currentSrc || i.src, ok: i.complete && i.naturalWidth > 0, alt: i.getAttribute("alt") }));
         const offsite = imgs.filter(i => !i.src.startsWith(location.origin)).map(i => i.src);
         const small = [...document.querySelectorAll("a, button")].filter(el => {
           const b = el.getBoundingClientRect(), s = getComputedStyle(el);
