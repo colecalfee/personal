@@ -2,7 +2,7 @@
 layout: base.njk
 ogType: article
 ---
-<main id="main" class="art-room{% if title == "Drawings" %} drawing-wall{% endif %}">
+{# Preserve the public inquiry links without Cloudflare's JavaScript email rewrite. #}<main id="main" class="art-room{% if title == "Drawings" %} drawing-wall{% endif %}">{% if title == "Paintings" %}<!--email_off-->{% endif %}
 <header class="art-head">
   <a href="/index/">Cole Calfee<span class="vh">, Work Index</span></a>
   <nav aria-label="Art collections"><a href="/work/drawings/" {% if title == "Drawings" %}aria-current="page"{% endif %}>Drawings</a><a href="/work/paintings/" {% if title == "Paintings" %}aria-current="page"{% endif %}>Paintings</a></nav>
@@ -10,5 +10,5 @@ ogType: article
 <h1 class="vh">{{ title }}</h1>
 {% gallery media, title, site %}
 <footer class="art-foot"><a href="/index/">Index</a>{% if title == "Paintings" %}<a href="mailto:{{ site.email }}?subject=Available%20paintings&amp;body=Hi%20Cole%2C%0D%0A%0D%0AI%27m%20looking%20for%20a%20painting.%20Could%20you%20share%20what%27s%20available%3F%0D%0A" aria-label="Ask about available paintings">Inquire</a>{% endif %}</footer>
-</main>
+{% if title == "Paintings" %}<!--/email_off-->{% endif %}</main>
 {% if title != "Drawings" %}<script defer src="/js/art-room.js"></script>{% endif %}

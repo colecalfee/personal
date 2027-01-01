@@ -110,6 +110,14 @@ const expected = new Map(source.map(item => [path.parse(item.src).name, item]));
     assert.equal(await staticPage.locator('.art-status:visible').count(), source.length);
     assert.equal(await staticPage.locator('.art-copy:visible').count(), 0);
     assert.equal(await staticPage.locator('.art-share-fallback:visible').count(), 0);
+    const staticInquiries = await staticPage.locator('.art-inquire').evaluateAll(links => links.map(link => ({ href: link.href, id: link.closest('figure').id })));
+    for (const inquiry of staticInquiries) {
+      const email = new URL(inquiry.href);
+      assert.equal(email.protocol, 'mailto:', 'Hosting must preserve static email links');
+      assert.equal(email.pathname, 'colecalfee@gmail.com');
+      assert.ok(email.searchParams.get('body')?.includes(CANONICAL + '#' + inquiry.id));
+    }
+    assert.ok((await staticPage.locator('.art-foot a[aria-label="Ask about available paintings"]').getAttribute('href')).startsWith('mailto:colecalfee@gmail.com'));
     await noScript.close();
     console.log('ok: collector links and recorded status at 6 sizes; all artwork/studio images, deep links, history, keyboard, clipboard fallback and no-JS inquiries');
   } finally {
