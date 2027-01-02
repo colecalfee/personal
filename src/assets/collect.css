@@ -1,0 +1,54 @@
+/* Available originals: the work, its facts, and one direct purchase. */
+.collect-room { width: min(100%, 1520px); min-height: 100svh; margin: 0 auto; padding: 12px max(var(--pad), env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(var(--pad), env(safe-area-inset-left)); display: flex; flex-direction: column; }
+.collect-head, .collect-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
+.collect-head { justify-content: space-between; }
+.collect-head a, .collect-foot a, .collect-actions a, .collect-actions button, .collect-caption a { display: inline-flex; align-items: center; min-height: 44px; }
+.collect-heading { margin-top: 24px; }
+.collect-works { display: grid; gap: 72px; padding: 28px 0 40px; }
+.collect-work { display: grid; gap: 20px; align-items: center; min-width: 0; }
+.collect-image { display: grid; place-items: center; min-width: 0; width: 100%; }
+.collect-image > a { display: grid; place-items: center; width: 100%; }
+.collect-image picture { display: grid; place-items: center; width: 100%; min-width: 0; }
+.collect-image img { display: block; width: auto; height: auto; max-width: 100%; max-height: min(52svh, 620px); object-fit: contain; }
+.collect-details { display: grid; gap: 14px; width: min(100%, 48ch); margin-inline: auto; }
+.collect-caption { display: grid; gap: 5px; }
+.collect-caption h1, .collect-caption h2 { font-size: 14px; line-height: 1.45; }
+.collect-caption a { min-height: auto; padding-block: 12px; margin-block: -12px; }
+.collect-caption p { line-height: 1.6; }
+.collect-caption p:last-child { opacity: .72; }
+.collect-purchase { display: grid; justify-items: start; gap: 8px; }
+.collect-sale { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; min-height: 24px; }
+.collect-price { font-size: 16px; font-variant-numeric: tabular-nums; }
+.collect-availability { line-height: 1.5; }
+.collect-buy { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 20px; background: var(--ink); color: var(--paper); text-align: center; font-size: 13px; }
+.collect-buy:hover { text-decoration: underline; text-underline-offset: 4px; }
+.collect-buy[aria-disabled="true"] { opacity: .65; cursor: wait; }
+.collect-terms { max-width: 42ch; line-height: 1.6; font-size: 11px; }
+.collect-actions { display: flex; flex-wrap: wrap; column-gap: 24px; }
+.collect-actions button { text-transform: none; }
+.collect-actions a { text-decoration: underline; text-underline-offset: 4px; }
+.collect-share-fallback { display: grid; gap: 8px; }
+.collect-share-fallback input { width: 100%; min-width: 0; min-height: 44px; padding: 8px; font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 0; }
+.collect-share-status:empty { display: none; }
+.collect-foot { margin-top: auto; padding-top: 24px; padding-right: 116px; }
+.collect-single .collect-work { flex: 1 0 auto; padding-block: 20px; }
+.collect-single .collect-image img { max-height: clamp(160px, calc(100svh - 350px), 54svh); }
+@media (max-width: 600px) {
+  .collect-room { padding-top: 8px; }
+  .collect-head { column-gap: 16px; }
+  .collect-heading { margin-top: 16px; }
+  .collect-details { gap: 10px; }
+  .collect-single .collect-work { gap: 16px; padding-block: 12px; }
+  .collect-buy { width: 100%; }
+  .collect-purchase { justify-items: stretch; }
+  .collect-foot { column-gap: 20px; }
+}
+@media (min-width: 900px) {
+  .collect-room { padding-inline: 48px; }
+  .collect-heading { margin-top: 32px; }
+  .collect-works { gap: 64px; padding-block: 12px 36px; }
+  .collect-work { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(32px, 5vw, 96px); min-height: min(78svh, 880px); }
+  .collect-image img, .collect-single .collect-image img { max-height: min(72svh, 900px); }
+  .collect-details { margin-left: 0; }
+  .collect-single .collect-work { padding-block: 32px; }
+}

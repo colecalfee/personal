@@ -35,7 +35,7 @@
 .art-index > div { padding: 12px 0; }
 .art-index h2 { margin-top: 10px; opacity: .72; }
 .art-index ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
-.art-foot { margin-top: auto; padding-right: 116px; }
+.art-foot { margin-top: auto; padding-right: 116px; flex-wrap: wrap; }
 @media (min-width: 780px) { .art-stage { padding-inline: 10%; } .art-context { position: absolute; right: 0; } .art-index ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 779px) { .art-enhanced .art-view { min-height: clamp(150px, 48svh, 500px); } .art-view img { max-height: 52svh; } }
 .art-enhanced .art-view { min-height: clamp(150px, calc(100svh - 350px), 600px); }

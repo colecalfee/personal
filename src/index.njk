@@ -15,7 +15,7 @@ permalink: /index/
 {%- endfor -%}
 {%- set works = commissioned.concat(personal) -%}
 <main id="main" class="col idx">
-<h1>Index</h1>
+<header class="idx-head"><h1>Index</h1><a href="/collect/">Available paintings</a></header>
 <ol class="list">
 {%- for w in works %}
 <li id="{{ w.page.fileSlug }}">

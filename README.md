@@ -16,6 +16,8 @@ to `site/`, which is what Cloudflare Pages publishes.
 | `/` | `src/landing.njk`, which renders `src/_includes/home.njk`: the landing page, one stationary viewport (see Permanent requirements) |
 | `/index/` | `src/index.njk`: the index, an evolving record of every work, newest first after the ongoing practice |
 | `/work/<name>/` | `src/work/<name>/index.md`, one per work |
+| `/collect/` | `src/collect/index.njk`: currently available original paintings |
+| `/collect/<name>/` | `src/collect/work.njk`: one permanent purchase and sharing page per verified original |
 | `/info/` | `src/info/index.njk`: About: short biography, Substack, Instagram and email link, styled inline like `/` |
 | `/404.html`, `/sitemap.xml`, `/robots.txt` | `src/` |
 
@@ -70,6 +72,49 @@ scrolling portfolio.
 
 `tests/screens.e2e.cjs` enforces this at 11 desktop, tablet, phone and zoomed sizes.
 
+## Buying an original painting
+
+`/collect/` presents verified available originals. Each has a permanent page at
+`/collect/<handle>/` with its complete source photograph, title, medium, recorded
+dimensions, price and one **Buy this painting** action. The Index and the Paintings
+archive link to this collection; the homepage retains its three existing links.
+
+The public records are in `src/_data/availablePaintings.js`. They name the existing
+Shopify handle and exact variant, confirmed artwork facts, and the original public
+listing photograph. The original JPEG bytes are stored unchanged in
+`src/assets/collection-images/`. The existing `{% art %}` image pipeline supplies
+local responsive AVIF/WebP images; sharing metadata links to the locally served
+original JPEG with its actual dimensions. The initial records were verified on
+2027-01-02. Do not infer
+unrecorded years, dimension orientation, framing, delivery prices, or return terms.
+Do not publish private conversations or customer information with the work.
+
+Shopify remains authoritative for price, availability and payment. The static Buy
+link is an exact-variant Shopify cart permalink for one original, so it works without
+JavaScript. `src/assets/js/purchase.js` uses the existing Storefront client to verify
+the live product and variant, updates the price, and checks again before creating a
+checkout for quantity one. It opens checkout in the same tab; there is no local cart
+or quantity selector. An unavailable work cannot be purchased through the enhanced
+page, and a failed live check offers a retry and the work-specific inquiry link.
+Shopify's tracked stock and denied overselling govern the actual sale, including
+the no-JavaScript path and concurrent buyers.
+
+The checkout currently permits buying without an account. Shipping and tax are
+calculated there; express payment options depend on the customer's browser, device
+and payment setup. The pages do not promise a particular express wallet or invent a
+shipping rate, pickup option, return policy, or delivery date.
+
+Each original's page has its own canonical URL and sharing metadata with the actual
+source image dimensions. Share uses the phone's native sharing interface when
+available, then copying or a selectable-link fallback. A quiet **Ask a question**
+link retains the exact painting title and page URL in the email.
+
+The collection templates and styles are `src/_includes/collect-base.njk`,
+`src/_includes/collect-work.njk`, and `src/assets/collect.css`. Run
+`node tests/purchase.e2e.cjs` against the built site for checkout states, authoritative
+prices and availability, direct links, sharing, and mobile/no-JavaScript behavior.
+These checks use fixtures and must never place a real order.
+
 ## Prints (offline)
 
 The print catalogue and its release tests are held in a private archive while the section is off production. Historical details below describe the archived build.
@@ -112,7 +157,8 @@ shows “Availability on request.” It must never be inferred from the photogra
 fragment link. Sold works say “Ask about similar work.” These links use the public
 contact in `src/_data/site.js` and remain usable without JavaScript. “Copy link”
 copies that same canonical link, with a selectable field if clipboard access fails.
-This gallery does not take payments or change inventory.
+This archive does not take payments or change inventory. Its **Available paintings**
+link leads to `/collect/`, where verified originals have a direct purchase path.
 
 Add a verified painting to both `src/work/paintings/index.md` and the hanging order
 in `lib/media.js`. Use original photographs, confirmed facts, and the catalog standard;
@@ -231,8 +277,9 @@ Previews answer `X-Robots-Tag: noindex` (`src/_headers`).
 
 `src/_redirects` keeps old URLs working. Legacy portfolio paths (`/index`,
 `/projects`, `/art`, `/design`, `/photos`, `/work`, with or without a trailing slash
-and anything beneath them) lead to the index at `/index/`; `/available/`, `/collection-001/`, `/paintings/` and
-`/shop/` lead to the print catalogue at `/prints/`; the three old project pages lead to their works. Old
+and anything beneath them) lead to the index at `/index/`; the three named old
+project pages lead to their works. The removed print and shop routes are not the
+purchase entrance: `/collect/` is the available-originals collection. Old
 `/index/#name` links are forwarded to the work's page by a script on the index.
 `tests/routes.e2e.cjs` holds the whole contract.
 

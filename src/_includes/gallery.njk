@@ -9,6 +9,6 @@ ogType: article
 </header>
 <h1 class="vh">{{ title }}</h1>
 {% gallery media, title, site %}
-<footer class="art-foot"><a href="/index/">Index</a>{% if title == "Paintings" %}<a href="mailto:{{ site.email }}?subject=Available%20paintings&amp;body=Hi%20Cole%2C%0D%0A%0D%0AI%27m%20looking%20for%20a%20painting.%20Could%20you%20share%20what%27s%20available%3F%0D%0A" aria-label="Ask about available paintings">Inquire</a>{% endif %}</footer>
+<footer class="art-foot"><a href="/index/">Index</a>{% if title == "Paintings" %}<a href="/collect/">Available paintings</a><a href="mailto:{{ site.email }}?subject=Available%20paintings&amp;body=Hi%20Cole%2C%0D%0A%0D%0AI%27m%20looking%20for%20a%20painting.%20Could%20you%20share%20what%27s%20available%3F%0D%0A" aria-label="Ask about available paintings">Inquire</a>{% endif %}</footer>
 {% if title == "Paintings" %}<!--/email_off-->{% endif %}</main>
 {% if title != "Drawings" %}<script defer src="/js/art-room.js?v={{ 'src/assets/js/art-room.js' | assetVersion }}"></script>{% endif %}

@@ -1,0 +1,33 @@
+{%- set workUrl = site.url + "/collect/" + painting.handle + "/" -%}
+{%- set inquirySubject = "Painting inquiry — " + painting.title -%}
+{%- set inquiryBody = "Hi Cole,\r\n\r\nI have a question about " + painting.title + ".\r\n\r\nReference: " + workUrl + "\r\n" -%}
+<article class="collect-work{% if isDetail %} collect-work-detail{% endif %}" id="{{ painting.handle }}" data-purchase-work="{{ painting.handle }}" data-variant-id="{{ painting.variantId }}" data-price="{{ painting.price }}" data-purchase-state="ready" aria-labelledby="title-{{ painting.handle }}">
+  <figure class="collect-image">
+{% if not isDetail %}<a href="/collect/{{ painting.handle }}/" aria-label="View {{ painting.title }}">{% endif %}
+{% set eager = isDetail or loop.first %}
+    {% art painting.image.src, painting.image.alt, "(min-width: 1520px) 800px, (min-width: 900px) 54vw, calc(100vw - 32px)", eager %}
+{% if not isDetail %}</a>{% endif %}
+  </figure>
+  <div class="collect-details">
+    <div class="collect-caption">
+      {% if isDetail %}<h1 id="title-{{ painting.handle }}">{{ painting.title }}</h1>{% else %}<h2 id="title-{{ painting.handle }}"><a href="/collect/{{ painting.handle }}/">{{ painting.title }}</a></h2>{% endif %}
+      <p>{{ painting.medium }} · {{ painting.dimensions }}</p>
+      <p>Original painting</p>
+    </div>
+    <div class="collect-purchase">
+      <div class="collect-sale"><span class="collect-price" data-purchase-price>${{ painting.price | money }}</span><span class="collect-availability" data-purchase-status role="status" aria-live="polite">Available</span></div>
+      <a class="collect-buy" data-buy href="https://241880-3.myshopify.com/cart/{{ painting.variantId }}:1" aria-label="Buy {{ painting.title }}">Buy this painting</a>
+      <p class="collect-terms">No account needed. Shipping and tax calculated at checkout.</p>
+      <p class="collect-terms">Pay by card, or an express option when available.</p>
+    </div>
+    <div class="collect-actions">
+      <button type="button" data-share-work="{{ painting.handle }}" data-share-title="{{ painting.title }} — {{ site.name }}" data-share-url="{{ workUrl }}" hidden>Share this painting</button>
+      <!--email_off--><a href="mailto:{{ site.email }}?subject={{ inquirySubject | urlencode }}&amp;body={{ inquiryBody | urlencode }}">Ask a question</a><!--/email_off-->
+    </div>
+    <div class="collect-share-fallback" data-share-fallback hidden>
+      <label for="share-{{ painting.handle }}">Select and copy this link</label>
+      <input id="share-{{ painting.handle }}" data-share-input type="text" value="{{ workUrl }}" readonly>
+    </div>
+    <p class="collect-share-status" data-share-status role="status" aria-live="polite"></p>
+  </div>
+</article>
