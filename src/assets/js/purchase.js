@@ -20,6 +20,7 @@ const CREATE_CHECKOUT = `mutation PaintingCheckout($input: CartInput!) {
 const records = [...document.querySelectorAll("[data-purchase-work]")].map(element => ({
   element,
   handle: element.dataset.purchaseWork,
+  title: element.querySelector("h1, h2")?.textContent.trim() || "",
   variantId: `gid://shopify/ProductVariant/${element.dataset.variantId}`,
   buy: element.querySelector("[data-buy]"),
   price: element.querySelector("[data-purchase-price]"),
@@ -41,6 +42,7 @@ function updateControls() {
     record.buy.textContent = record.state === "busy" ? "Opening checkout…"
       : record.state === "loading" ? "Checking availability…"
       : record.state === "error" ? "Try again" : "Buy this painting";
+    record.buy.setAttribute("aria-label", record.title ? `${record.buy.textContent} — ${record.title}` : record.buy.textContent);
     if (pending) record.buy.setAttribute("aria-busy", "true");
     else record.buy.removeAttribute("aria-busy");
   }

@@ -36,7 +36,7 @@ async function fixture(browser, options = {}) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, ...options });
   const state = {
     prices: Object.fromEntries(Object.entries(WORKS).map(([handle, work]) => [handle, work.price])),
-    sold: new Set(), unpublished: new Set(), failProducts: false,
+    sold: new Set(), unpublished: new Set(), failProducts: false, productGate: null,
     cartMode: 'valid', cartRequests: [], productRequests: 0, checkoutRequests: 0
   };
   // Reject all unhandled external traffic. Shopify and image requests below are
@@ -68,6 +68,7 @@ async function fixture(browser, options = {}) {
         return route.fulfill({ json: { data: { cartCreate: { cart, userErrors, warnings } } } });
       }
       state.productRequests++;
+      if (state.productGate) await state.productGate;
       if (state.failProducts) return route.abort('failed');
       const data = {};
       for (const [key, handle] of Object.entries(body.variables)) {
@@ -92,6 +93,13 @@ async function waitState(page, handle, expected) {
   await page.waitForFunction(({ handle, expected }) => document.querySelector(`[data-purchase-work="${handle}"]`)?.dataset.purchaseState === expected, { handle, expected });
 }
 
+async function assertPurchaseName(page, handle, visibleText) {
+  const work = page.locator(selector(handle));
+  assert.equal((await work.locator('[data-buy]').innerText()).trim(), visibleText);
+  assert.equal(await work.getByRole('link', { name: `${visibleText} — ${WORKS[handle].title}`, exact: true }).count(), 1,
+    'The accessible name contains the visible action and identifies the painting');
+}
+
 function assertCart(state, variant) {
   assert.equal(state.cartRequests.length, 1, 'One deliberate click creates one cart');
   const variables = state.cartRequests[0].variables;
@@ -111,6 +119,7 @@ function assertCart(state, variant) {
         await waitState(f.page, handle, 'ready');
         const art = f.page.locator(selector(handle));
         assert.equal(await art.locator('[data-buy]:visible').count(), 1, 'One primary purchase action');
+        await assertPurchaseName(f.page, handle, 'Buy this painting');
         assert.ok((await art.locator('[data-purchase-price]').innerText()).includes(Number(work.price).toLocaleString('en-US')));
         assert.equal(await f.page.locator('input[type="number"]').count(), 0, 'A unique painting needs no quantity selector');
         assert.equal(await f.page.locator('link[rel="canonical"]').getAttribute('href'), `https://colecalfee.com/collect/${handle}/`);
@@ -150,6 +159,36 @@ function assertCart(state, variant) {
       await f.page.evaluate(() => scrollTo(0, 0));
       if (SHOTS && width !== 320) await f.page.screenshot({ path: path.join(SHOTS, `collect-hub-${width}.png`) });
       await f.close();
+    }
+
+    // Voice control and screen readers use the action currently shown, including
+    // while a lookup is pending or after a failure. Hold only the fake API here.
+    {
+      const f = await fixture(browser);
+      let releaseProducts;
+      f.state.productGate = new Promise(resolve => { releaseProducts = resolve; });
+      try {
+        await f.page.goto(urlFor('red-sea'), { waitUntil: 'domcontentloaded' });
+        await waitState(f.page, 'red-sea', 'loading');
+        await assertPurchaseName(f.page, 'red-sea', 'Checking availability…');
+        f.state.productGate = null;
+        releaseProducts();
+        await waitState(f.page, 'red-sea', 'ready');
+        await assertPurchaseName(f.page, 'red-sea', 'Buy this painting');
+        f.state.productGate = new Promise(resolve => { releaseProducts = resolve; });
+        await f.page.getByRole('link', { name: 'Buy this painting — Red sea', exact: true }).click();
+        await waitState(f.page, 'red-sea', 'busy');
+        await assertPurchaseName(f.page, 'red-sea', 'Opening checkout…');
+        f.state.failProducts = true;
+        f.state.productGate = null;
+        releaseProducts();
+        await waitState(f.page, 'red-sea', 'error');
+        await assertPurchaseName(f.page, 'red-sea', 'Try again');
+        assert.equal(f.state.cartRequests.length, 0);
+      } finally {
+        releaseProducts();
+        await f.close();
+      }
     }
 
     // Both artwork buttons must carry the right unique original all the way to checkout.
@@ -268,6 +307,7 @@ function assertCart(state, variant) {
         assert.equal(href.origin, `https://${SHOP}`);
         assert.equal(href.pathname, `/cart/${work.variant}:1`);
         assert.ok(await f.page.locator('[data-buy]').isVisible());
+        await assertPurchaseName(f.page, handle, 'Buy this painting');
         assert.ok(await f.page.locator('a[href^="mailto:"]:visible').count());
       }
       assert.equal(f.state.productRequests, 0);
