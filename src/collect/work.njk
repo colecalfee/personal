@@ -1,0 +1,18 @@
+---
+layout: collect-base.njk
+pagination:
+  data: availablePaintings
+  size: 1
+  alias: painting
+  addAllPagesToCollections: true
+permalink: "/collect/{{ painting.handle }}/"
+eleventyComputed:
+  title: "{{ painting.title }}"
+  summary: "{{ painting.title }}, an original painting by Cole Calfee. {{ painting.medium }}, {{ painting.dimensions }} View the work and purchase directly."
+---
+<main id="main" class="collect-room collect-single">
+<header class="collect-head"><a href="/index/">Cole Calfee<span class="vh">, Work Index</span></a><a href="/collect/">Available paintings</a></header>
+{% set isDetail = true %}
+{% include "collect-work.njk" %}
+<footer class="collect-foot"><a href="/collect/">All available paintings</a><a href="/work/paintings/">Archive</a></footer>
+</main>

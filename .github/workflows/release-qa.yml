@@ -81,6 +81,10 @@ jobs:
         env:
           BASE_URL: http://127.0.0.1:4173
         run: node tests/collectors.e2e.cjs
+      - name: Original painting checkout with a simulated Shopify backend
+        env:
+          BASE_URL: http://127.0.0.1:4173
+        run: node tests/purchase.e2e.cjs
       - name: Save screenshots
         if: always()
         uses: actions/upload-artifact@v4

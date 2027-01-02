@@ -6,6 +6,10 @@ eleventyExcludeFromCollections: true
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>{{ site.url }}/</loc></url>
 <url><loc>{{ site.url }}/index/</loc></url>
+<url><loc>{{ site.url }}/collect/</loc></url>
+{%- for painting in availablePaintings %}
+<url><loc>{{ site.url }}/collect/{{ painting.handle }}/</loc></url>
+{%- endfor %}
 {%- for w in collections.works %}{% if w | hasPage %}
 <url><loc>{{ site.url }}{{ w.url }}</loc></url>
 {%- endif %}{% endfor %}

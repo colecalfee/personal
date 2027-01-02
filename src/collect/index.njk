@@ -1,0 +1,17 @@
+---
+layout: collect-base.njk
+title: Available paintings
+summary: Original paintings available directly from Cole Calfee. See each work, its price, and purchase securely without an account.
+permalink: /collect/
+---
+<main id="main" class="collect-room">
+<header class="collect-head"><a href="/index/">Cole Calfee<span class="vh">, Work Index</span></a><a href="/work/paintings/">Painting archive</a></header>
+<h1 class="collect-heading">Available paintings</h1>
+<div class="collect-works">
+{% asyncEach painting in availablePaintings %}
+{% set isDetail = false %}
+{% include "collect-work.njk" %}
+{% endeach %}
+</div>
+<footer class="collect-foot"><a href="/index/">Index</a><a href="/info/">About</a></footer>
+</main>
